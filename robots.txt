@@ -5,6 +5,7 @@
 User-agent: *
 Allow: /
 Disallow: /api/
+Disallow: /experiments
 
 Sitemap: https://dxn.is/sitemap.xml
 

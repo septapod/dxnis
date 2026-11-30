@@ -1,0 +1,40 @@
+{
+  "slug": "brownmm",
+  "title": "Brown M&M",
+  "summary": "When you catch one mistake in Claude's work, this skill audits the whole thing against its sources.",
+  "status": "ready",
+  "format": "Claude Code skill",
+  "started": "2026-03-27",
+  "open": {
+    "url": "https://github.com/septapod/brown-mm",
+    "label": "Get it on GitHub",
+    "note": "Free and open source. Installing it means copying one file into your Claude Code skills folder."
+  },
+  "problem": [
+    "I asked Claude to draft a confirmation email for a call I'd booked at 1:30 Pacific. The email said 1:30 Central.",
+    "One wrong detail like that usually means others got through too. Fixing only the one I spotted leaves the rest in place."
+  ],
+  "approach": [
+    "Van Halen's 1982 concert rider asked for a bowl of M&Ms backstage with every brown one removed. Their stage was heavy enough to damage a floor if a venue skipped the technical specs. Brown M&Ms in the bowl meant the venue hadn't read the rider closely, and might have skimmed the safety requirements too.",
+    "Brown M&M is a skill, a set of instructions you install, for Anthropic's Claude Code. When you spot one error, you ask Claude to audit the whole email, document, or piece of code:",
+    { "list": [
+      "It starts with everything of the same type as the mistake you caught. A wrong time zone means every time and date gets compared with the source.",
+      "It compares every fact with its source, finds numbers that contradict each other, and flags conclusions the facts don't support.",
+      "Where it can, a second Claude that hasn't seen the work reads the whole thing one more time."
+    ] },
+    "Its report lists each claim beside the source line that backs it up."
+  ],
+  "learned": [
+    "A claim counts as checked only when Claude can show the source line or the tool result. Its memory of the source is the thing that failed the first time.",
+    "It works best when your source material is in the conversation, so paste in the meeting notes or the brief first. With no source to compare against, it still marks every unsupported statement, so you can see how much of the draft rests on nothing."
+  ],
+  "stands": [
+    "Version 2 is on GitHub and free to use. It works on emails, documents, code, research, slide decks, and plans."
+  ],
+  "updates": [
+    { "date": "2026-11-16", "text": "Version 2: it now starts with every sibling of the error you caught, shows its proof, and ends with a list of every claim it compared." },
+    { "date": "2026-03-27", "text": "First version published on GitHub." }
+  ],
+  "confidentiality": "PUBLIC-SAFE",
+  "maintainer": "experiments showcase session (source: brown-mm README and the 2026-11-19 Labs draft)"
+}

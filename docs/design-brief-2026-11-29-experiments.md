@@ -1,0 +1,8 @@
+# Design brief: Experiments section (November 29, 2026)
+
+- **Audience:** Credit union and community finance leaders, collaborators, and possible partners who open a link Brent Dixon sent them, often on a phone. Brent checks every update the same way.
+- **Job:** In one look, a visitor sees which experiments exist and how finished each one is. One tap gives the story (the problem, the approach, the lessons, the status, and dated updates) and a clear way to open the live experiment.
+- **Mode + intensity:** Product, quiet and warm. Clarity leads, and the character lives in the type scale, the dates, and the status marks.
+- **Direction:** A lab notebook on the dxn.is Swiss grid. Each experiment is a ruled entry that leads with a square status mark and sets its dates in tabular figures, so the page reads as dated work in progress. A visitor should remember the large, plain experiment titles on hairline rules.
+- **Constraints:** dxn.is tokens from `/css/dsl-tokens.css`; dark default with the site's light toggle (the same `theme-preference` key); Plus Jakarta Sans headings and Inter body, with no serif; square corners; text 16px or larger; one column of main content; no horizontal navigation, so entry pages get a floating vertical navigation the reader can hide (one button on a phone); static HTML generated from one JSON file per experiment; a password gate and noindex on every page.
+- **Uncertainties:** The final section name and slugs (the IA mentor is advising), how many entries the index holds in a year, and whether the gate copy reads right to someone who got the link secondhand.

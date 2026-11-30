@@ -3,5 +3,15 @@
   "redirects": [
     { "source": "/agents", "destination": "https://dxn.md/agents", "permanent": true },
     { "source": "/agents/:path*", "destination": "https://dxn.md/agents", "permanent": true }
+  ],
+  "headers": [
+    {
+      "source": "/experiments",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+    },
+    {
+      "source": "/experiments/:path*",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+    }
   ]
 }
