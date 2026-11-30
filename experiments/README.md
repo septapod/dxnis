@@ -21,7 +21,7 @@ The Experiments section lives at `dxn.is/experiments`. It is password-gated (DXN
 
 ## Entry rules
 
-- **Slug.** One lowercase word, 3 to 16 letters or digits, no hyphens, and no state name or state code. It is the file name and the address: `dxn.is/experiments/<slug>`.
+- **Slug.** The one word Brent would say aloud for the experiment: 3 to 12 lowercase letters, with no hyphens, digits, state names, or reserved words (`login`, `app`). It is the file name and the address, so `dxn.is/experiments/scanner` reads as "dxn dot is, experiments, scanner." Slugs are permanent. List likely mistypings in `aliases`.
 - **No state in any title, summary, or link.** Every experiment is presented as built to scale (Brent, 2026-11-29). A state appears only inside the entry's text, as a fact such as the first state with data.
 - **Confidentiality.** Only `PUBLIC-SAFE` entries go in the dxnis repo. A client-adjacent entry waits for the client's permission, through Brent. The password keeps casual visitors out, so nothing behind it may be confidential.
 - **Voice.** First person, as Brent. Plain words, no em dashes, no superlatives, the Oxford comma. Frame the entry around what a reader learns from it. Michigan, client names, the newsletter, and AI for FIs never appear unless Brent approves the line.
@@ -31,6 +31,7 @@ The Experiments section lives at `dxn.is/experiments`. It is password-gated (DXN
 | Field | Required | What it holds |
 |---|---|---|
 | `slug` | yes | Matches the file name. See the slug rule. |
+| `aliases` | no | Other spellings people may type, such as `["brown-mm", "brown"]`. Each becomes a page that forwards to the entry. |
 | `title` | yes | The experiment's name, 60 characters or fewer. |
 | `summary` | yes | One sentence for the index and the top of the entry, 200 characters or fewer. Say what it does for the reader. |
 | `status` | yes | `ready` (Ready to try), `in-progress` (In progress), `paused` (Paused), or `retired` (Retired). Add a dated update whenever it changes. |
@@ -54,6 +55,7 @@ A paragraph is a string. A bulleted list is `{"list": ["...", "..."]}`. Inside a
 ```json
 {
   "slug": "example",
+  "aliases": ["sample"],
   "title": "Example experiment",
   "summary": "One sentence on what it does for the reader.",
   "status": "in-progress",

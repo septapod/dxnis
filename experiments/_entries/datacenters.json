@@ -1,5 +1,10 @@
 {
   "slug": "datacenters",
+  "aliases": [
+    "datacenter",
+    "data-centers",
+    "data-center"
+  ],
   "title": "Data center tracker",
   "summary": "Data center projects and local votes in the counties where a credit union has branches, with every status dated and sourced.",
   "status": "in-progress",
@@ -13,11 +18,13 @@
   ],
   "approach": [
     "The tracker starts from the credit union. Search for it and you get one page that covers every county where it has a branch:",
-    { "list": [
-      "The data center projects and the local actions on them, such as moratoriums, zoning votes, and hearings.",
-      "The decisions coming up in the next 90 days.",
-      "What changed since a date you pick."
-    ] },
+    {
+      "list": [
+        "The data center projects and the local actions on them, such as moratoriums, zoning votes, and hearings.",
+        "The decisions coming up in the next 90 days.",
+        "What changed since a date you pick."
+      ]
+    },
     "Every status carries its date and its source. It is marked Confirmed when it comes from a primary source, such as a county order, and Reported when it comes from news coverage.",
     "The credit union page prints as a sheet for a board meeting. Each project also has its own page with its full dated history, and a weekly page lists what changed in every tracked state."
   ],
@@ -30,9 +37,18 @@
     "Built and reviewed. The first preview opens after I finish checking the Michigan records, the first state with data."
   ],
   "updates": [
-    { "date": "2026-11-29", "text": "Built, with design and code reviews done. No page address names a state." },
-    { "date": "2026-11-25", "text": "Planned: one set of dated, sourced records per state, read three ways (by credit union, by project, and by week)." },
-    { "date": "2026-11-24", "text": "Started, after three sources gave three statuses for the same project." }
+    {
+      "date": "2026-11-29",
+      "text": "Built, with design and code reviews done. No page address names a state."
+    },
+    {
+      "date": "2026-11-25",
+      "text": "Planned: one set of dated, sourced records per state, read three ways (by credit union, by project, and by week)."
+    },
+    {
+      "date": "2026-11-24",
+      "text": "Started, after three sources gave three statuses for the same project."
+    }
   ],
   "confidentiality": "PUBLIC-SAFE",
   "maintainer": "data-centers-mi session (data-center-tracker branch)"

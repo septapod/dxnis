@@ -20,7 +20,7 @@ const COOKIE_MAX_AGE = 60 * 60 * 24 * 30; // 30 days
 const LOGIN_PATH = "/experiments/login";
 
 export const config = {
-  matcher: ["/experiments", "/experiments/:path*"],
+  matcher: ["/experiment", "/experiment/:path*", "/experiments", "/experiments/:path*", "/Experiments", "/Experiments/:path*"],
 };
 
 /** @type {Promise<string> | null} */
@@ -137,6 +137,19 @@ function loginPage(next, failed) {
 /** @param {Request} request */
 export default async function middleware(request) {
   const url = new URL(request.url);
+
+  // Spoken addresses get mistyped: "/experiment" and capital letters go to the real path.
+  const lower = url.pathname.toLowerCase();
+  const fixed = lower === "/experiment" || lower.startsWith("/experiment/")
+    ? "/experiments" + lower.slice("/experiment".length)
+    : lower;
+  if (fixed !== url.pathname && !/\/app(\/|$)/.test(lower)) {
+    return new Response(null, {
+      status: 308,
+      headers: { Location: fixed + url.search, "X-Robots-Tag": "noindex, nofollow" },
+    });
+  }
+
   const token = await accessToken();
   const hasAccess = readCookie(request, COOKIE) === token;
 

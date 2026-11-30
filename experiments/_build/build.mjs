@@ -48,8 +48,11 @@ const STATE_CODES = new Set([
   "wi", "wy",
 ]);
 
-// Slug rule: one lowercase word, letters and digits only, 3 to 16 characters.
-const SLUG_RULE = /^[a-z][a-z0-9]{2,15}$/;
+// Slug rule: the one word Brent says aloud for the experiment. Lowercase a to z,
+// 3 to 12 letters, no hyphens or digits (a spoken digit has two spellings).
+const SLUG_RULE = /^[a-z]{3,12}$/;
+const ALIAS_RULE = /^[a-z][a-z-]{1,23}$/;
+const RESERVED = new Set(["login", "app", "experiments", "assets", "index"]);
 const DATE_RULE = /^\d{4}-(0[1-9]|1[0-2])(-(0[1-9]|[12]\d|3[01]))?$/;
 
 // ---------------------------------------------------------------- checks
@@ -102,7 +105,15 @@ function checkEntry(entry, fileSlug) {
   if (errors.length) return errors;
 
   need(entry.slug === fileSlug, `"slug" must match the file name (${fileSlug})`);
-  need(SLUG_RULE.test(entry.slug || ""), `"slug" must be one lowercase word, 3 to 16 letters or digits, no hyphens (got "${entry.slug}")`);
+  need(SLUG_RULE.test(entry.slug || ""), `"slug" must be one lowercase word of 3 to 12 letters, a to z only: no hyphens or digits (got "${entry.slug}")`);
+  need(!RESERVED.has(entry.slug), `"slug" "${entry.slug}" is reserved; pick another word`);
+  if (entry.aliases !== undefined) {
+    need(Array.isArray(entry.aliases), `"aliases" must be a list of other spellings, such as ["brown-mm"]`);
+    (entry.aliases || []).forEach((a) => {
+      need(typeof a === "string" && ALIAS_RULE.test(a) && !RESERVED.has(a) && a !== entry.slug, `alias "${a}" must be lowercase letters and hyphens, not reserved, and not the slug`);
+      if (typeof a === "string" && (STATE_CODES.has(a) || namesState(a.replace(/-/g, " ")))) errors.push(`alias "${a}" must not name a state`);
+    });
+  }
   if (STATE_CODES.has(entry.slug) || namesState(entry.slug || "")) errors.push(`"slug" must not name a state`);
 
   need(str(entry.title) && entry.title.length <= 60, `"title" is required, 60 characters or fewer`);
@@ -418,6 +429,27 @@ ${shown}
   });
 }
 
+// ---------------------------------------------------------------- alias
+
+/** Another spelling of a slug: a tiny page that sends the visitor to the entry. */
+function renderAlias(entry) {
+  const to = `${BASE}/${entry.slug}`;
+  return `<!DOCTYPE html>
+${GENERATED_MARK}
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="refresh" content="0; url=${to}">
+<link rel="canonical" href="${to}">
+<title>${esc(entry.title)}</title>
+<script>location.replace(${JSON.stringify(to)} + location.hash);</script>
+</head>
+<body><p><a href="${to}">${esc(entry.title)}</a></p></body>
+</html>
+`;
+}
+
 // ---------------------------------------------------------------- main
 
 function writeIfChanged(path, content, checkOnly, stale) {
@@ -440,14 +472,31 @@ function main() {
     process.exit(1);
   }
 
+  const taken = new Map(entries.map((e) => [e.slug, e.slug]));
+  const clashes = [];
+  for (const e of entries) {
+    for (const a of e.aliases || []) {
+      if (taken.has(a)) clashes.push(`alias "${a}" in ${e.slug}.json is already used by ${taken.get(a)}`);
+      else taken.set(a, e.slug);
+    }
+  }
+  if (clashes.length) {
+    console.error("Experiments: alias clashes. No pages were written.\n");
+    for (const c of clashes) console.error("  - " + c);
+    process.exit(1);
+  }
+
   const stale = [];
   writeIfChanged(join(SECTION_DIR, "index.html"), renderIndex(entries), checkOnly, stale);
   for (const e of entries) {
     writeIfChanged(join(SECTION_DIR, e.slug, "index.html"), renderEntry(e), checkOnly, stale);
+    for (const a of e.aliases || []) {
+      writeIfChanged(join(SECTION_DIR, a, "index.html"), renderAlias(e), checkOnly, stale);
+    }
   }
 
-  // Remove pages for entries that no longer exist (only folders this script made).
-  const live = new Set(entries.map((e) => e.slug));
+  // Remove pages for entries and aliases that no longer exist (only folders this script made).
+  const live = new Set(taken.keys());
   for (const name of readdirSync(SECTION_DIR)) {
     const dir = join(SECTION_DIR, name);
     if (name.startsWith("_") || live.has(name) || !statSync(dir).isDirectory()) continue;

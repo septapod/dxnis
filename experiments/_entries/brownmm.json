@@ -1,5 +1,9 @@
 {
   "slug": "brownmm",
+  "aliases": [
+    "brown-mm",
+    "brown"
+  ],
   "title": "Brown M&M",
   "summary": "When you catch one mistake in Claude's work, this skill audits the whole thing against its sources.",
   "status": "ready",
@@ -17,11 +21,13 @@
   "approach": [
     "Van Halen's 1982 concert rider asked for a bowl of M&Ms backstage with every brown one removed. Their stage was heavy enough to damage a floor if a venue skipped the technical specs. Brown M&Ms in the bowl meant the venue hadn't read the rider closely, and might have skimmed the safety requirements too.",
     "Brown M&M is a skill, a set of instructions you install, for Anthropic's Claude Code. When you spot one error, you ask Claude to audit the whole email, document, or piece of code:",
-    { "list": [
-      "It starts with everything of the same type as the mistake you caught. A wrong time zone means every time and date gets compared with the source.",
-      "It compares every fact with its source, finds numbers that contradict each other, and flags conclusions the facts don't support.",
-      "Where it can, a second Claude that hasn't seen the work reads the whole thing one more time."
-    ] },
+    {
+      "list": [
+        "It starts with everything of the same type as the mistake you caught. A wrong time zone means every time and date gets compared with the source.",
+        "It compares every fact with its source, finds numbers that contradict each other, and flags conclusions the facts don't support.",
+        "Where it can, a second Claude that hasn't seen the work reads the whole thing one more time."
+      ]
+    },
     "Its report lists each claim beside the source line that backs it up."
   ],
   "learned": [
@@ -32,8 +38,14 @@
     "Version 2 is on GitHub and free to use. It works on emails, documents, code, research, slide decks, and plans."
   ],
   "updates": [
-    { "date": "2026-11-16", "text": "Version 2: it now starts with every sibling of the error you caught, shows its proof, and ends with a list of every claim it compared." },
-    { "date": "2026-03-27", "text": "First version published on GitHub." }
+    {
+      "date": "2026-11-16",
+      "text": "Version 2: it now starts with every sibling of the error you caught, shows its proof, and ends with a list of every claim it compared."
+    },
+    {
+      "date": "2026-03-27",
+      "text": "First version published on GitHub."
+    }
   ],
   "confidentiality": "PUBLIC-SAFE",
   "maintainer": "experiments showcase session (source: brown-mm README and the 2026-11-19 Labs draft)"
