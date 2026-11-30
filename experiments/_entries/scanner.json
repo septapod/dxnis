@@ -5,7 +5,7 @@
   ],
   "title": "Credit Union Scanner",
   "summary": "Pick a county and see how many residents each branch serves, which credit unions and banks have branches there, and how the local economy is doing.",
-  "tagline": "Every county's branches and local economy, on one map.",
+  "tagline": "Credit union and bank branches in every county, on one map.",
   "peek": {
     "alt": "A county map: Kent County is picked and shows 2,896 residents per branch, then Kalamazoo County shows 2,852.",
     "stills": [
