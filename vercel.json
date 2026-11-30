@@ -1,17 +1,45 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "redirects": [
-    { "source": "/agents", "destination": "https://dxn.md/agents", "permanent": true },
-    { "source": "/agents/:path*", "destination": "https://dxn.md/agents", "permanent": true }
+    {
+      "source": "/agents",
+      "destination": "https://dxn.md/agents",
+      "permanent": true
+    },
+    {
+      "source": "/agents/:path*",
+      "destination": "https://dxn.md/agents",
+      "permanent": true
+    }
   ],
   "headers": [
     {
       "source": "/experiments",
-      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
     },
     {
       "source": "/experiments/:path*",
-      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/experiments/scanner/app",
+      "destination": "https://credit-union-scanner-git-county-brief-septapods-projects.vercel.app/experiments/scanner/app"
+    },
+    {
+      "source": "/experiments/scanner/app/:path*",
+      "destination": "https://credit-union-scanner-git-county-brief-septapods-projects.vercel.app/experiments/scanner/app/:path*"
     }
   ]
 }

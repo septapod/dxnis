@@ -26,21 +26,13 @@
     <svg class="xp-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
   </button>
 </header>
-<nav class="xp-toc" aria-label="On this page" data-open="true">
-  <button class="xp-toc-toggle" type="button" aria-expanded="true" aria-controls="xp-toc-list">
-    <span class="xp-toc-toggle-label">On this page</span>
-    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
-  </button>
-  <ol id="xp-toc-list" class="xp-toc-list"><li><a href="#problem">What problem is this for?</a></li><li><a href="#approach">How does it work?</a></li><li><a href="#learned">What have I learned so far?</a></li><li><a href="#status">Where does it stand?</a></li><li><a href="#updates">Updates</a></li><li class="xp-toc-back"><a href="/experiments">All experiments</a></li></ol>
-</nav>
 <main id="main" class="xp-main xp-entry">
   <p class="xp-back"><a href="/experiments">All experiments</a></p>
   <header class="xp-entry-head">
-    <p class="xp-item-meta"><span class="xp-status xp-status--in-progress">In progress</span><span class="xp-format">Web tool</span></p>
+    <p class="xp-item-meta"><span class="xp-mark xp-mark--in-progress" aria-hidden="true"></span><span class="xp-status xp-status--in-progress">In progress</span><span class="xp-format">Web tool</span></p>
     <h1>Data center tracker</h1>
     <p class="xp-lede">Data center projects and local votes in the counties where a credit union has branches, with every status dated and sourced.</p>
-    <p class="xp-latest"><span class="xp-latest-label">Latest:</span> Built, with design and code reviews done. No page address names a state.</p>
-    <p class="xp-dates"><span>Started <time datetime="2026-11-24">November 24, 2026</time></span><span>Updated <time datetime="2026-11-29">November 29, 2026</time></span></p>
+    <p class="xp-dates"><span>Started <time datetime="2026-11-24">Nov 24, 2026</time></span><span>Updated <time datetime="2026-11-29">Nov 29, 2026</time>: Built and reviewed.</span></p>
     <div class="xp-open xp-open--pending">
   <p class="xp-open-note">The tracker opens here after I finish checking the records for its first state.</p>
 </div>
@@ -58,7 +50,7 @@
 </section>
 <section class="xp-section" id="learned" aria-labelledby="learned-h">
   <h2 id="learned-h">What have I learned so far?</h2>
-  <p>Sources often disagree about a project&#39;s status, so every line carries its date and its source, and the reader can judge how solid each fact is.</p>
+  <p>Sources often disagree about a project’s status, so every line carries its date and its source, and the reader can judge how solid each fact is.</p>
 <p>The tracker takes no side on data centers. It supplies the facts, and the credit union decides what to say.</p>
 <p>Michigan is the first state with records: 254 records on 156 projects and actions, from free public sources. Adding a state takes a source list and reading time, with no new code.</p>
 </section>
@@ -70,7 +62,7 @@
   <section class="xp-section" id="updates" aria-labelledby="updates-h">
     <h2 id="updates-h">Updates</h2>
     <ol class="xp-log">
-<li><time datetime="2026-11-29">Nov 29, 2026</time><p>Built, with design and code reviews done. No page address names a state.</p></li>
+<li><time datetime="2026-11-29">Nov 29, 2026</time><p>Built and reviewed.</p></li>
 <li><time datetime="2026-11-25">Nov 25, 2026</time><p>Planned: one set of dated, sourced records per state, read three ways (by credit union, by project, and by week).</p></li>
 <li><time datetime="2026-11-24">Nov 24, 2026</time><p>Started with an inventory of data center projects and local actions.</p></li>
     </ol>
@@ -81,7 +73,15 @@
     <h2>What do you think?</h2>
     <p>If you tried it, or you see something I missed, tell me. Reply to the message that brought you here.</p>
   </section>
+  <p class="xp-back xp-back--end"><a href="/experiments">All experiments</a></p>
 </main>
+<nav class="xp-toc" aria-label="On this page" data-open="false">
+  <button class="xp-toc-toggle" type="button" aria-expanded="false" aria-controls="xp-toc-list">
+    <span class="xp-toc-toggle-label">On this page</span>
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+  </button>
+  <ol id="xp-toc-list" class="xp-toc-list"><li><a href="#problem">What problem is this for?</a></li><li><a href="#approach">How does it work?</a></li><li><a href="#learned">What have I learned so far?</a></li><li><a href="#status">Where does it stand?</a></li><li><a href="#updates">Updates</a></li><li class="xp-toc-back"><a href="/experiments">All experiments</a></li></ol>
+</nav>
 <footer class="xp-foot">
   <p>&copy; 2026 Dixon Strategic Labs LLC</p>
   <p><a href="/">dxn.is</a></p>

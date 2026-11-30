@@ -9,12 +9,12 @@
   "format": "Web tool",
   "started": "2026-03",
   "open": {
-    "url": "https://credit-union-scanner-git-county-brief-septapods-projects.vercel.app",
+    "url": "/experiments/scanner/app",
     "label": "Open the scanner",
-    "note": "Opens the newest preview build. It works on a phone."
+    "note": "Opens the scanner in this section. It works on a phone."
   },
   "problem": [
-    "A credit union leader weighing a new branch or a new market needs a first look at a county: who is there, how crowded it is, and how the local economy is doing. Paid market tools answer that, and they cost money and time before anyone knows whether the county is worth a closer look."
+    "A credit union leader weighing a new branch or a new market needs a first look at a county: which credit unions and banks have branches there, how many residents each branch serves, and how the local economy is doing."
   ],
   "approach": [
     "I built the scanner with AI as a teaching tool for a group of credit unions I was working with. It shows that a credit union leader can use AI to build a first look at a local market from free public data.",
@@ -26,7 +26,7 @@
         "Unemployment by month, population, and median household income."
       ]
     },
-    "You can compare two counties side by side and copy a link to what you're looking at. The figures come from NCUA (the federal credit union regulator), the FDIC, the Bureau of Labor Statistics, and the Census Bureau."
+    "You can compare two counties and copy a link to what you're looking at. The figures come from NCUA (the federal credit union regulator), the FDIC, the Bureau of Labor Statistics, and the Census Bureau."
   ],
   "learned": [
     "Free public data covers the first pass on a county. Paid market tools start where the scanner stops, with profiles of the area a branch would draw from and financial projections for a new branch."
@@ -35,6 +35,10 @@
     "Ready to try as a preview build. This entry is a first draft, and the scanner's own description is under review."
   ],
   "updates": [
+    {
+      "date": "2026-11-29",
+      "text": "Moved into this section, so the scanner opens at dxn.is/experiments/scanner/app."
+    },
     {
       "date": "2026-11-21",
       "text": "Rebuilt around residents per branch on a county map, with an institutions chart, a two-county comparison, and a copy-link button."
@@ -45,9 +49,9 @@
     },
     {
       "date": "2026-03",
-      "text": "First version, built for a live session with credit union leaders."
+      "text": "First version, a teaching tool for a group of credit unions I was working with."
     }
   ],
   "confidentiality": "PUBLIC-SAFE",
-  "maintainer": "DXN.is session (county-brief branch); first draft by the showcase session from the 2026-11-20 Labs draft"
+  "maintainer": "DXN.is session (county-brief branch)"
 }

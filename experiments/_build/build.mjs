@@ -14,7 +14,7 @@
   No dependencies. The contract for entry files is in experiments/README.md.
 */
 
-import { readFileSync, writeFileSync, readdirSync, mkdirSync, existsSync, rmSync, statSync } from "node:fs";
+import { readFileSync, writeFileSync, readdirSync, mkdirSync, existsSync, rmSync, rmdirSync, statSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -53,9 +53,35 @@ const STATE_CODES = new Set([
 const SLUG_RULE = /^[a-z]{3,12}$/;
 const ALIAS_RULE = /^[a-z][a-z-]{1,23}$/;
 const RESERVED = new Set(["login", "app", "experiments", "assets", "index"]);
+const URL_RULE = /^(https:\/\/|\/(?![\/\\]))/;
 const DATE_RULE = /^\d{4}-(0[1-9]|1[0-2])(-(0[1-9]|[12]\d|3[01]))?$/;
 
 // ---------------------------------------------------------------- checks
+
+function isRealDate(iso) {
+  if (!DATE_RULE.test(iso || "")) return false;
+  const [y, m, d] = iso.split("-").map(Number);
+  if (!d) return true;
+  const dt = new Date(Date.UTC(y, m - 1, d));
+  return dt.getUTCMonth() === m - 1 && dt.getUTCDate() === d;
+}
+
+const LINK_ANY = /\[([^\]]+)\]\(([^)]*)\)/g;
+const LINK_OK = /^(https:\/\/|\/(?![\/\\]))[^)\s]+$/;
+
+/** Every [text](url) in the entry's text must use an allowed address. */
+function badInlineLinks(entry) {
+  const texts = [];
+  for (const key of ["problem", "approach", "learned", "stands"]) {
+    for (const b of entry[key] || []) texts.push(...(typeof b === "string" ? [b] : b.list || []));
+  }
+  for (const u of entry.updates || []) texts.push(u.text || "");
+  if (entry.open && entry.open.note) texts.push(entry.open.note);
+  if (entry.openPending) texts.push(entry.openPending);
+  const bad = [];
+  for (const t of texts) for (const m of String(t).matchAll(LINK_ANY)) if (!LINK_OK.test(m[2])) bad.push(m[0]);
+  return bad;
+}
 
 function namesState(text) {
   const lower = String(text).toLowerCase();
@@ -123,7 +149,7 @@ function checkEntry(entry, fileSlug) {
 
   need(Object.hasOwn(STATUSES, entry.status), `"status" must be one of: ${Object.keys(STATUSES).join(", ")}`);
   need(str(entry.format) && entry.format.length <= 40, `"format" is required, a few words such as "Web tool" or "Claude Code skill"`);
-  need(DATE_RULE.test(entry.started || ""), `"started" must be a date, YYYY-MM-DD or YYYY-MM`);
+  need(isRealDate(entry.started), `"started" must be a real date, YYYY-MM-DD or YYYY-MM`);
 
   if (entry.open === null || entry.open === undefined) {
     need(entry.status !== "ready", `"open" is required when status is "ready"`);
@@ -132,7 +158,7 @@ function checkEntry(entry, fileSlug) {
     need(typeof entry.open === "object", `"open" must be an object or null`);
     need(str(entry.open.url), `"open.url" is required`);
     if (str(entry.open.url)) {
-      need(/^(https:\/\/|\/)/.test(entry.open.url), `"open.url" must start with https:// or /`);
+      need(URL_RULE.test(entry.open.url), `"open.url" must start with https:// or a single / (got "${entry.open.url}")`);
       const bad = urlNamesState(entry.open.url);
       if (bad) errors.push(`"open.url" must not name a state or use a state site (found ${bad})`);
     }
@@ -147,7 +173,7 @@ function checkEntry(entry, fileSlug) {
   need(Array.isArray(entry.updates) && entry.updates.length > 0, `"updates" needs at least one {"date", "text"} item`);
   if (Array.isArray(entry.updates)) {
     entry.updates.forEach((u, i) => {
-      need(u && DATE_RULE.test(u.date || ""), `updates[${i}].date must be YYYY-MM-DD or YYYY-MM`);
+      need(u && isRealDate(u.date), `updates[${i}].date must be a real date, YYYY-MM-DD or YYYY-MM`);
       need(u && str(u.text), `updates[${i}].text is required`);
     });
   }
@@ -155,11 +181,12 @@ function checkEntry(entry, fileSlug) {
   if (entry.links !== undefined) {
     need(Array.isArray(entry.links), `"links" must be a list`);
     (entry.links || []).forEach((l, i) => {
-      need(l && str(l.label) && str(l.url) && /^(https:\/\/|\/)/.test(l.url), `links[${i}] needs "label" and an https:// or / "url"`);
+      need(l && str(l.label) && str(l.url) && URL_RULE.test(l.url), `links[${i}] needs "label" and an https:// or single-/ "url"`);
       if (l && str(l.url) && urlNamesState(l.url)) errors.push(`links[${i}].url must not name a state`);
     });
   }
 
+  for (const b of badInlineLinks(entry)) errors.push(`link ${b} must point to https://... or a single-/ path, with no spaces`);
   need(entry.confidentiality === "PUBLIC-SAFE", `"confidentiality" must be "PUBLIC-SAFE"; anything else stays out of this repo`);
   need(str(entry.maintainer), `"maintainer" is required: who keeps this entry current`);
   return errors;
@@ -196,9 +223,19 @@ function esc(text) {
     .replace(/'/g, "&#39;");
 }
 
+/** Curly apostrophes and quotes for reader-facing text. */
+function curl(text) {
+  return String(text)
+    .replace(/(\w)'(\w)/g, "$1\u2019$2")
+    .replace(/(^|[\s(])'/g, "$1\u2018")
+    .replace(/'/g, "\u2019")
+    .replace(/(^|[\s(])"/g, "$1\u201C")
+    .replace(/"/g, "\u201D");
+}
+
 /** Escape, then allow [text](https://...) or [text](/path) links. */
 function inline(text) {
-  return esc(text).replace(/\[([^\]]+)\]\(((?:https:\/\/|\/)[^)\s]+)\)/g, (_, label, url) => {
+  return esc(curl(text)).replace(/\[([^\]]+)\]\(((?:https:\/\/|\/(?![\/\\]))[^)\s]+)\)/g, (_, label, url) => {
     const external = url.startsWith("https://");
     return `<a href="${url}"${external ? ' rel="noopener"' : ""}>${label}</a>`;
   });
@@ -291,6 +328,10 @@ function statusTag(status) {
   return `<span class="xp-status xp-status--${status}">${esc(STATUSES[status].label)}</span>`;
 }
 
+function statusMark(status) {
+  return `<span class="xp-mark xp-mark--${status}" aria-hidden="true"></span>`;
+}
+
 function renderIndex(entries) {
   const sorted = [...entries].sort((a, b) => dateKey(lastUpdated(b)).localeCompare(dateKey(lastUpdated(a))));
   const items = sorted
@@ -298,10 +339,13 @@ function renderIndex(entries) {
       const updated = lastUpdated(e);
       return `<li class="xp-item">
   <a class="xp-item-link" href="${BASE}/${e.slug}">
-    <span class="xp-item-meta">${statusTag(e.status)}<span class="xp-format">${esc(e.format)}</span></span>
-    <span class="xp-item-title">${esc(e.title)}</span>
-    <span class="xp-item-summary">${esc(e.summary)}</span>
-    <span class="xp-item-date">Updated <time datetime="${updated}">${formatDate(updated)}</time></span>
+    ${statusMark(e.status)}
+    <span class="xp-item-body">
+      <span class="xp-item-meta">${statusTag(e.status)}<time class="xp-when" datetime="${updated}">${shortDate(updated)}</time></span>
+      <span class="xp-item-title">${esc(curl(e.title))}</span>
+      <span class="xp-item-summary">${esc(curl(e.summary))}</span>
+      <span class="xp-item-format">${esc(curl(e.format))}</span>
+    </span>
   </a>
 </li>`;
     })
@@ -309,21 +353,24 @@ function renderIndex(entries) {
 
   const legend = Object.entries(STATUSES)
     .filter(([key]) => entries.some((e) => e.status === key))
-    .map(([key, s]) => `<li>${statusTag(key)} <span>${esc(s.meaning)}</span></li>`)
+    .map(([key, s]) => `<li>${statusMark(key)}<span><strong>${esc(s.label)}.</strong> ${esc(s.meaning)}</span></li>`)
     .join("");
+
+  const list = entries.length
+    ? `<ol class="xp-items">
+${items}
+    </ol>
+    <ul class="xp-legend" aria-label="What the status labels mean">${legend}</ul>`
+    : `<p class="xp-empty">No experiments are listed yet.</p>`;
 
   const body = `<main id="main" class="xp-main">
   <section class="xp-intro">
     <h1>${SECTION_NAME}</h1>
-    <p class="xp-lede">These are things I&rsquo;m building and testing, mostly with AI, for credit unions and community finance. Each one says what problem it takes on, how it works, what I learned, and where it stands.</p>
-    <p>Most of them are unfinished. I share them so we can learn from them together, and I'd like to hear what you think.</p>
+    <p class="xp-lede">These are things I&rsquo;m building and testing with AI for credit unions and community finance. Most are unfinished, and each one tells what I learned.</p>
   </section>
   <section class="xp-index" aria-labelledby="xp-index-title">
-    <h2 id="xp-index-title" class="xp-label">${entries.length} experiment${entries.length === 1 ? "" : "s"}, newest update first</h2>
-    <ol class="xp-items">
-${items}
-    </ol>
-    <ul class="xp-legend" aria-label="What the status labels mean">${legend}</ul>
+    <h2 id="xp-index-title" class="xp-label">Newest update first</h2>
+    ${list}
   </section>
 </main>`;
 
@@ -345,21 +392,20 @@ const SECTIONS = [
 ];
 const UPDATES_SHOWN = 3;
 
-function openBlock(entry) {
+function openBlock(entry, withNote) {
   if (!entry.open) {
     return `<div class="xp-open xp-open--pending">
   <p class="xp-open-note">${inline(entry.openPending)}</p>
 </div>`;
   }
   return `<div class="xp-open">
-  <a class="xp-btn" href="${esc(entry.open.url)}">${esc(entry.open.label)}<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
-  <p class="xp-open-note">${inline(entry.open.note)}</p>
+  <a class="xp-btn" href="${esc(entry.open.url)}">${esc(curl(entry.open.label))}<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+  ${withNote ? `<p class="xp-open-note">${inline(entry.open.note)}</p>` : ""}
 </div>`;
 }
 
 function renderEntry(entry) {
   const updates = sortedUpdates(entry);
-  const updated = updates[0].date;
   const latest = updates[0];
   const sections = SECTIONS.map(
     (s) => `<section class="xp-section" id="${s.id}" aria-labelledby="${s.id}-h">
@@ -380,7 +426,7 @@ ${rest.map(logItem).join("\n")}
 
   const links = (entry.links || []).length
     ? `<ul class="xp-links">${entry.links
-        .map((l) => `<li><a href="${esc(l.url)}"${isExternal(l.url) ? ' rel="noopener"' : ""}>${esc(l.label)}</a></li>`)
+        .map((l) => `<li><a href="${esc(l.url)}"${isExternal(l.url) ? ' rel="noopener"' : ""}>${esc(curl(l.label))}</a></li>`)
         .join("")}</ul>`
     : "";
 
@@ -388,25 +434,17 @@ ${rest.map(logItem).join("\n")}
     .map(([id, label]) => `<li><a href="#${id}">${esc(label)}</a></li>`)
     .join("");
 
-  const body = `<nav class="xp-toc" aria-label="On this page" data-open="true">
-  <button class="xp-toc-toggle" type="button" aria-expanded="true" aria-controls="xp-toc-list">
-    <span class="xp-toc-toggle-label">On this page</span>
-    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
-  </button>
-  <ol id="xp-toc-list" class="xp-toc-list">${navItems}<li class="xp-toc-back"><a href="${BASE}">All experiments</a></li></ol>
-</nav>
-<main id="main" class="xp-main xp-entry">
+  const body = `<main id="main" class="xp-main xp-entry">
   <p class="xp-back"><a href="${BASE}">All experiments</a></p>
   <header class="xp-entry-head">
-    <p class="xp-item-meta">${statusTag(entry.status)}<span class="xp-format">${esc(entry.format)}</span></p>
-    <h1>${esc(entry.title)}</h1>
-    <p class="xp-lede">${esc(entry.summary)}</p>
-    <p class="xp-latest"><span class="xp-latest-label">Latest:</span> ${inline(latest.text)}</p>
-    <p class="xp-dates"><span>Started <time datetime="${entry.started}">${formatDate(entry.started)}</time></span><span>Updated <time datetime="${updated}">${formatDate(updated)}</time></span></p>
-    ${openBlock(entry)}
+    <p class="xp-item-meta">${statusMark(entry.status)}${statusTag(entry.status)}<span class="xp-format">${esc(curl(entry.format))}</span></p>
+    <h1>${esc(curl(entry.title))}</h1>
+    <p class="xp-lede">${esc(curl(entry.summary))}</p>
+    <p class="xp-dates"><span>Started <time datetime="${entry.started}">${shortDate(entry.started)}</time></span><span>Updated <time datetime="${latest.date}">${shortDate(latest.date)}</time>: ${inline(latest.text)}</span></p>
+    ${openBlock(entry, true)}
   </header>
 ${sections}
-  ${entry.open ? `<div class="xp-open-again">${openBlock(entry)}</div>` : ""}
+  ${entry.open ? `<div class="xp-open-again">${openBlock(entry, false)}</div>` : ""}
   <section class="xp-section" id="updates" aria-labelledby="updates-h">
     <h2 id="updates-h">Updates</h2>
     <ol class="xp-log">
@@ -419,11 +457,19 @@ ${shown}
     <h2>What do you think?</h2>
     <p>If you tried it, or you see something I missed, tell me. Reply to the message that brought you here.</p>
   </section>
-</main>`;
+  <p class="xp-back xp-back--end"><a href="${BASE}">All experiments</a></p>
+</main>
+<nav class="xp-toc" aria-label="On this page" data-open="false">
+  <button class="xp-toc-toggle" type="button" aria-expanded="false" aria-controls="xp-toc-list">
+    <span class="xp-toc-toggle-label">On this page</span>
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+  </button>
+  <ol id="xp-toc-list" class="xp-toc-list">${navItems}<li class="xp-toc-back"><a href="${BASE}">All experiments</a></li></ol>
+</nav>`;
 
   return page({
-    title: `${entry.title} · ${SECTION_NAME} · Dixon Strategic Labs`,
-    description: entry.summary,
+    title: `${curl(entry.title)} · ${SECTION_NAME} · Dixon Strategic Labs`,
+    description: curl(entry.summary),
     body,
     current: "entry",
   });
@@ -455,6 +501,10 @@ ${GENERATED_MARK}
 function writeIfChanged(path, content, checkOnly, stale) {
   const current = existsSync(path) ? readFileSync(path, "utf8") : null;
   if (current === content) return;
+  if (current !== null && !current.includes(GENERATED_MARK) && path !== join(SECTION_DIR, "index.html")) {
+    console.error(`Experiments: ${path} exists and was not made by this build. Pick another slug or alias.`);
+    process.exit(1);
+  }
   if (checkOnly) {
     stale.push(path);
     return;
@@ -501,9 +551,12 @@ function main() {
     const dir = join(SECTION_DIR, name);
     if (name.startsWith("_") || live.has(name) || !statSync(dir).isDirectory()) continue;
     const file = join(dir, "index.html");
-    if (existsSync(file) && readFileSync(file, "utf8").includes(GENERATED_MARK)) {
-      if (checkOnly) stale.push(dir);
-      else rmSync(dir, { recursive: true });
+    if (existsSync(file) && readFileSync(file, "utf8").startsWith("<!DOCTYPE html>\n" + GENERATED_MARK)) {
+      if (checkOnly) stale.push(file);
+      else {
+        rmSync(file); // only the page this build wrote
+        if (readdirSync(dir).length === 0) rmdirSync(dir);
+      }
     }
   }
 

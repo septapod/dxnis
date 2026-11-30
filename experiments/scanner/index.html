@@ -26,36 +26,28 @@
     <svg class="xp-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
   </button>
 </header>
-<nav class="xp-toc" aria-label="On this page" data-open="true">
-  <button class="xp-toc-toggle" type="button" aria-expanded="true" aria-controls="xp-toc-list">
-    <span class="xp-toc-toggle-label">On this page</span>
-    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
-  </button>
-  <ol id="xp-toc-list" class="xp-toc-list"><li><a href="#problem">What problem is this for?</a></li><li><a href="#approach">How does it work?</a></li><li><a href="#learned">What have I learned so far?</a></li><li><a href="#status">Where does it stand?</a></li><li><a href="#updates">Updates</a></li><li class="xp-toc-back"><a href="/experiments">All experiments</a></li></ol>
-</nav>
 <main id="main" class="xp-main xp-entry">
   <p class="xp-back"><a href="/experiments">All experiments</a></p>
   <header class="xp-entry-head">
-    <p class="xp-item-meta"><span class="xp-status xp-status--ready">Ready to try</span><span class="xp-format">Web tool</span></p>
+    <p class="xp-item-meta"><span class="xp-mark xp-mark--ready" aria-hidden="true"></span><span class="xp-status xp-status--ready">Ready to try</span><span class="xp-format">Web tool</span></p>
     <h1>Credit Union Scanner</h1>
     <p class="xp-lede">Pick a county and see how many residents each branch serves, which credit unions and banks have branches there, and how the local economy is doing.</p>
-    <p class="xp-latest"><span class="xp-latest-label">Latest:</span> Rebuilt around residents per branch on a county map, with an institutions chart, a two-county comparison, and a copy-link button.</p>
-    <p class="xp-dates"><span>Started <time datetime="2026-03">March 2026</time></span><span>Updated <time datetime="2026-11-21">November 21, 2026</time></span></p>
+    <p class="xp-dates"><span>Started <time datetime="2026-03">Mar 2026</time></span><span>Updated <time datetime="2026-11-29">Nov 29, 2026</time>: Moved into this section, so the scanner opens at dxn.is/experiments/scanner/app.</span></p>
     <div class="xp-open">
-  <a class="xp-btn" href="https://credit-union-scanner-git-county-brief-septapods-projects.vercel.app">Open the scanner<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
-  <p class="xp-open-note">Opens the newest preview build. It works on a phone.</p>
+  <a class="xp-btn" href="/experiments/scanner/app">Open the scanner<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+  <p class="xp-open-note">Opens the scanner in this section. It works on a phone.</p>
 </div>
   </header>
 <section class="xp-section" id="problem" aria-labelledby="problem-h">
   <h2 id="problem-h">What problem is this for?</h2>
-  <p>A credit union leader weighing a new branch or a new market needs a first look at a county: who is there, how crowded it is, and how the local economy is doing. Paid market tools answer that, and they cost money and time before anyone knows whether the county is worth a closer look.</p>
+  <p>A credit union leader weighing a new branch or a new market needs a first look at a county: which credit unions and banks have branches there, how many residents each branch serves, and how the local economy is doing.</p>
 </section>
 <section class="xp-section" id="approach" aria-labelledby="approach-h">
   <h2 id="approach-h">How does it work?</h2>
   <p>I built the scanner with AI as a teaching tool for a group of credit unions I was working with. It shows that a credit union leader can use AI to build a first look at a local market from free public data.</p>
 <p>Pick a county and the scanner shows:</p>
 <ul class="xp-list"><li>Residents per branch on a county map, so you can compare a county with its neighbors.</li><li>The credit unions and banks with branches there, credit unions first.</li><li>Unemployment by month, population, and median household income.</li></ul>
-<p>You can compare two counties side by side and copy a link to what you&#39;re looking at. The figures come from NCUA (the federal credit union regulator), the FDIC, the Bureau of Labor Statistics, and the Census Bureau.</p>
+<p>You can compare two counties and copy a link to what you’re looking at. The figures come from NCUA (the federal credit union regulator), the FDIC, the Bureau of Labor Statistics, and the Census Bureau.</p>
 </section>
 <section class="xp-section" id="learned" aria-labelledby="learned-h">
   <h2 id="learned-h">What have I learned so far?</h2>
@@ -63,27 +55,38 @@
 </section>
 <section class="xp-section" id="status" aria-labelledby="status-h">
   <h2 id="status-h">Where does it stand?</h2>
-  <p>Ready to try as a preview build. This entry is a first draft, and the scanner&#39;s own description is under review.</p>
+  <p>Ready to try as a preview build. This entry is a first draft, and the scanner’s own description is under review.</p>
 </section>
   <div class="xp-open-again"><div class="xp-open">
-  <a class="xp-btn" href="https://credit-union-scanner-git-county-brief-septapods-projects.vercel.app">Open the scanner<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
-  <p class="xp-open-note">Opens the newest preview build. It works on a phone.</p>
+  <a class="xp-btn" href="/experiments/scanner/app">Open the scanner<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+  
 </div></div>
   <section class="xp-section" id="updates" aria-labelledby="updates-h">
     <h2 id="updates-h">Updates</h2>
     <ol class="xp-log">
+<li><time datetime="2026-11-29">Nov 29, 2026</time><p>Moved into this section, so the scanner opens at dxn.is/experiments/scanner/app.</p></li>
 <li><time datetime="2026-11-21">Nov 21, 2026</time><p>Rebuilt around residents per branch on a county map, with an institutions chart, a two-county comparison, and a copy-link button.</p></li>
 <li><time datetime="2026-11-20">Nov 20, 2026</time><p>Rebuilt as a county brief from NCUA, FDIC, BLS, and Census data.</p></li>
-<li><time datetime="2026-03">Mar 2026</time><p>First version, built for a live session with credit union leaders.</p></li>
     </ol>
-    
+    <details class="xp-more"><summary>Show all 4 updates</summary>
+<ol class="xp-log xp-log--more">
+<li><time datetime="2026-03">Mar 2026</time><p>First version, a teaching tool for a group of credit unions I was working with.</p></li>
+</ol></details>
     
   </section>
   <section class="xp-feedback">
     <h2>What do you think?</h2>
     <p>If you tried it, or you see something I missed, tell me. Reply to the message that brought you here.</p>
   </section>
+  <p class="xp-back xp-back--end"><a href="/experiments">All experiments</a></p>
 </main>
+<nav class="xp-toc" aria-label="On this page" data-open="false">
+  <button class="xp-toc-toggle" type="button" aria-expanded="false" aria-controls="xp-toc-list">
+    <span class="xp-toc-toggle-label">On this page</span>
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+  </button>
+  <ol id="xp-toc-list" class="xp-toc-list"><li><a href="#problem">What problem is this for?</a></li><li><a href="#approach">How does it work?</a></li><li><a href="#learned">What have I learned so far?</a></li><li><a href="#status">Where does it stand?</a></li><li><a href="#updates">Updates</a></li><li class="xp-toc-back"><a href="/experiments">All experiments</a></li></ol>
+</nav>
 <footer class="xp-foot">
   <p>&copy; 2026 Dixon Strategic Labs LLC</p>
   <p><a href="/">dxn.is</a></p>
