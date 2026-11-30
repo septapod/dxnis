@@ -12,7 +12,7 @@
 <meta property="og:description" content="When you catch one mistake in Claude’s work, this skill audits the whole thing against its sources.">
 <meta property="og:image" content="https://dxn.is/experiments/media/brownmm/poster.jpg">
 <meta name="theme-color" content="#09090B">
-<script>try{var t=localStorage.getItem("theme-preference");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}document.documentElement.classList.add("js")</script>
+<script>try{var t=localStorage.getItem("theme-preference");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}var xpd=document.documentElement;xpd.classList.add("js");setTimeout(function(){if(!window.__xpReady)xpd.classList.remove("js")},2500)</script>
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -32,6 +32,11 @@
 </header>
 <main id="main" class="xp-main xp-entry">
   <header class="xp-entry-head">
+    <div class="xp-entry-top">
+      <h1 class="xp-title xp-title--page" style="view-transition-name: title-brownmm">Brown M&amp;M</h1>
+      <a class="xp-btn" href="https://github.com/septapod/brown-mm" rel="noopener"><span>Get it on GitHub</span><svg class="xp-arrow" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+    </div>
+    <div class="xp-shot xp-shot--hero">
     <div class="xp-frame xp-frame--hero" style="view-transition-name: peek-brownmm">
       <img class="xp-poster" src="/experiments/media/brownmm/poster.jpg" alt="A draft email is checked claim by claim against booking notes, and three wrong details are fixed." width="1600" height="1000" decoding="async">
       <video class="xp-video" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" poster="/experiments/media/brownmm/poster.jpg">
@@ -39,14 +44,17 @@
         <source src="/experiments/media/brownmm/peek-1600.mp4" type="video/mp4">
       </video>
       <span class="xp-light" aria-hidden="true"></span>
-      <span class="xp-corner xp-corner--tl" aria-hidden="true"></span><span class="xp-corner xp-corner--tr" aria-hidden="true"></span><span class="xp-corner xp-corner--bl" aria-hidden="true"></span><span class="xp-corner xp-corner--br" aria-hidden="true"></span>
       <span class="xp-progress" aria-hidden="true"></span>
+      <button class="xp-pause" type="button" aria-label="Pause the loop" aria-pressed="false"><svg class="xp-i-pause" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg><svg class="xp-i-play" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg></button>
     </div>
-    <div class="xp-entry-text">
-      <h1 class="xp-title xp-title--page" style="view-transition-name: title-brownmm">Brown M&amp;M</h1>
-      <p class="xp-lede">When you catch one mistake in Claude’s work, this skill audits the whole thing against its sources.</p>
-      <a class="xp-btn" href="https://github.com/septapod/brown-mm" rel="noopener"><span>Get it on GitHub</span><svg class="xp-arrow" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
-    </div>
+    <span class="xp-corner xp-corner--tl" aria-hidden="true"></span><span class="xp-corner xp-corner--tr" aria-hidden="true"></span><span class="xp-corner xp-corner--bl" aria-hidden="true"></span><span class="xp-corner xp-corner--br" aria-hidden="true"></span>
+  </div>
+    <p class="xp-lede xp-entry-lede">When you catch one mistake in Claude’s work, this skill audits the whole thing against its sources.</p>
+    <ol class="xp-stills" aria-label="Moments in the loop">
+    <li><button class="xp-still" type="button" data-t="3.1"><span class="xp-still-img"><img src="/experiments/media/brownmm/still-1.jpg" alt="" width="1200" height="750" loading="lazy" decoding="async"><span class="xp-still-bar" aria-hidden="true"></span></span><span class="xp-still-cap">Catch one wrong detail.</span></button></li>
+    <li><button class="xp-still" type="button" data-t="5.6"><span class="xp-still-img"><img src="/experiments/media/brownmm/still-2.jpg" alt="" width="1200" height="750" loading="lazy" decoding="async"><span class="xp-still-bar" aria-hidden="true"></span></span><span class="xp-still-cap">Every claim checked against the notes.</span></button></li>
+    <li><button class="xp-still" type="button" data-t="7.9"><span class="xp-still-img"><img src="/experiments/media/brownmm/still-3.jpg" alt="" width="1200" height="750" loading="lazy" decoding="async"><span class="xp-still-bar" aria-hidden="true"></span></span><span class="xp-still-cap">Each fix tied to its source.</span></button></li>
+  </ol>
   </header>
   <div class="xp-story">
   <section class="xp-section" id="problem" aria-labelledby="problem-h">
@@ -66,10 +74,6 @@
     <div class="xp-prose"><p>A claim counts as checked only when Claude can show the source line or the tool result. Its memory of the source is the thing that failed the first time.</p>
 <p>It works best when your source material is in the conversation, so paste in the meeting notes or the brief first. With no source to compare against, it still marks every unsupported statement, so you can see how much of the draft rests on nothing.</p></div>
   </section>
-  <section class="xp-section" id="status" aria-labelledby="status-h">
-    <h2 id="status-h">Where does it stand?</h2>
-    <div class="xp-prose"><p>Version 2 is on GitHub and free to use. It works on emails, documents, code, research, slide decks, and plans.</p></div>
-  </section>
   </div>
   <div class="xp-again"><a class="xp-btn" href="https://github.com/septapod/brown-mm" rel="noopener"><span>Get it on GitHub</span><svg class="xp-arrow" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></div>
   <nav class="xp-next" aria-label="Next experiment">
@@ -77,19 +81,21 @@
     <ol class="xp-grid xp-grid--next">
 <li class="xp-cell" style="--i: 0">
   <a class="xp-card" href="/experiments/scanner">
+    <div class="xp-shot">
     <div class="xp-frame">
-      <img class="xp-poster" src="/experiments/media/scanner/poster.jpg" alt="A county map lights up as counties are picked, with each county’s branches and credit unions beside it." width="1600" height="1000" loading="lazy" decoding="async">
+      <img class="xp-poster" src="/experiments/media/scanner/poster.jpg" alt="A county map: Kent County is picked and shows 2,896 residents per branch, then Kalamazoo County shows 2,852." width="1600" height="1000" loading="lazy" decoding="async">
       <video class="xp-video" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" poster="/experiments/media/scanner/poster.jpg">
         <source src="/experiments/media/scanner/peek-960.mp4" type="video/mp4" media="(max-width: 720px)">
         <source src="/experiments/media/scanner/peek-1600.mp4" type="video/mp4">
       </video>
       <span class="xp-light" aria-hidden="true"></span>
-      <span class="xp-corner xp-corner--tl" aria-hidden="true"></span><span class="xp-corner xp-corner--tr" aria-hidden="true"></span><span class="xp-corner xp-corner--bl" aria-hidden="true"></span><span class="xp-corner xp-corner--br" aria-hidden="true"></span>
       <span class="xp-progress" aria-hidden="true"></span>
     </div>
+    <span class="xp-corner xp-corner--tl" aria-hidden="true"></span><span class="xp-corner xp-corner--tr" aria-hidden="true"></span><span class="xp-corner xp-corner--bl" aria-hidden="true"></span><span class="xp-corner xp-corner--br" aria-hidden="true"></span>
+  </div>
     <span class="xp-cap">
-      <span class="xp-title">Credit Union Scanner<svg class="xp-arrow" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
-      <span class="xp-sum">Pick a county and see how many residents each branch serves, which credit unions and banks have branches there, and how the local economy is doing.</span>
+      <span class="xp-title"><span class="xp-title-text">Credit Union Scanner</span><svg class="xp-arrow" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+      <span class="xp-sum">Every county’s branches and local economy, on one map.</span>
     </span>
   </a>
 </li>

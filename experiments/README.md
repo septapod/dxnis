@@ -50,6 +50,8 @@ Every published experiment needs a short loop of the thing working. It is the fi
 | `summary` | yes | One sentence for the index and the top of the entry, 200 characters or fewer. Say what it does for the reader. |
 | `status` | yes | `ready` publishes it. `in-progress`, `paused`, and `retired` keep it unpublished. |
 | `peek` | yes when `ready` | `{"alt": "..."}`: one sentence on what the loop shows. The loop files must exist in `experiments/media/<slug>/`. |
+| `peek.stills` | no | Up to four moments, `[{"t": seconds, "caption": "..."}]`, shown under the loop; choosing one jumps the loop there. Captions are 60 characters or fewer, and each needs `still-<n>.jpg` (1200 by 750) cut from the loop at that time. |
+| `tagline` | no | The card's one line, 70 characters or fewer. Without it the card shows `summary`. |
 | `format` | no | A few words on what it is, such as `Web tool`. Kept for us; not shown. |
 | `started` | no | `YYYY-MM-DD` or `YYYY-MM`. Kept for us; not shown. |
 | `open` | yes when status is `ready` | `{"url", "label", "note"}`. `url` starts with `https://` or `/`. `label` names what opens ("Open the scanner"). `note` is optional and not shown. Use `null` when there is nothing to open yet. |
@@ -57,7 +59,7 @@ Every published experiment needs a short loop of the thing working. It is the fi
 | `problem` | yes | Paragraphs for "What problem is this for?" |
 | `approach` | yes | Paragraphs for "How does it work?" |
 | `learned` | yes | Paragraphs for "What have I learned so far?" Include dead ends and surprises. |
-| `stands` | yes | Paragraphs for "Where does it stand?" |
+| `stands` | yes | Kept for us; not shown. |
 | `updates` | yes | `[{"date", "text"}]`, at least one. The newest date orders the grid; dates are not shown. |
 | `links` | no | `[{"label", "url"}]`. Kept for us; not shown yet. |
 | `confidentiality` | yes | Must be `PUBLIC-SAFE`. |

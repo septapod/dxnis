@@ -12,7 +12,7 @@
 <meta property="og:description" content="Things Brent Dixon is building with AI.">
 <meta property="og:image" content="https://dxn.is/experiments/media/scanner/poster.jpg">
 <meta name="theme-color" content="#09090B">
-<script>try{var t=localStorage.getItem("theme-preference");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}document.documentElement.classList.add("js")</script>
+<script>try{var t=localStorage.getItem("theme-preference");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}var xpd=document.documentElement;xpd.classList.add("js");setTimeout(function(){if(!window.__xpReady)xpd.classList.remove("js")},2500)</script>
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -39,24 +39,27 @@
   <ol class="xp-grid" data-count="2">
 <li class="xp-cell" style="--i: 0">
   <a class="xp-card" href="/experiments/scanner">
+    <div class="xp-shot">
     <div class="xp-frame" style="view-transition-name: peek-scanner">
-      <img class="xp-poster" src="/experiments/media/scanner/poster.jpg" alt="A county map lights up as counties are picked, with each county’s branches and credit unions beside it." width="1600" height="1000" loading="lazy" decoding="async">
+      <img class="xp-poster" src="/experiments/media/scanner/poster.jpg" alt="A county map: Kent County is picked and shows 2,896 residents per branch, then Kalamazoo County shows 2,852." width="1600" height="1000" loading="lazy" decoding="async">
       <video class="xp-video" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" poster="/experiments/media/scanner/poster.jpg">
         <source src="/experiments/media/scanner/peek-960.mp4" type="video/mp4" media="(max-width: 720px)">
         <source src="/experiments/media/scanner/peek-1600.mp4" type="video/mp4">
       </video>
       <span class="xp-light" aria-hidden="true"></span>
-      <span class="xp-corner xp-corner--tl" aria-hidden="true"></span><span class="xp-corner xp-corner--tr" aria-hidden="true"></span><span class="xp-corner xp-corner--bl" aria-hidden="true"></span><span class="xp-corner xp-corner--br" aria-hidden="true"></span>
       <span class="xp-progress" aria-hidden="true"></span>
     </div>
+    <span class="xp-corner xp-corner--tl" aria-hidden="true"></span><span class="xp-corner xp-corner--tr" aria-hidden="true"></span><span class="xp-corner xp-corner--bl" aria-hidden="true"></span><span class="xp-corner xp-corner--br" aria-hidden="true"></span>
+  </div>
     <span class="xp-cap">
-      <span class="xp-title" style="view-transition-name: title-scanner">Credit Union Scanner<svg class="xp-arrow" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
-      <span class="xp-sum">Pick a county and see how many residents each branch serves, which credit unions and banks have branches there, and how the local economy is doing.</span>
+      <span class="xp-title" style="view-transition-name: title-scanner"><span class="xp-title-text">Credit Union Scanner</span><svg class="xp-arrow" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+      <span class="xp-sum">Every county’s branches and local economy, on one map.</span>
     </span>
   </a>
 </li>
 <li class="xp-cell" style="--i: 1">
   <a class="xp-card" href="/experiments/brownmm">
+    <div class="xp-shot">
     <div class="xp-frame" style="view-transition-name: peek-brownmm">
       <img class="xp-poster" src="/experiments/media/brownmm/poster.jpg" alt="A draft email is checked claim by claim against booking notes, and three wrong details are fixed." width="1600" height="1000" loading="lazy" decoding="async">
       <video class="xp-video" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" poster="/experiments/media/brownmm/poster.jpg">
@@ -64,12 +67,13 @@
         <source src="/experiments/media/brownmm/peek-1600.mp4" type="video/mp4">
       </video>
       <span class="xp-light" aria-hidden="true"></span>
-      <span class="xp-corner xp-corner--tl" aria-hidden="true"></span><span class="xp-corner xp-corner--tr" aria-hidden="true"></span><span class="xp-corner xp-corner--bl" aria-hidden="true"></span><span class="xp-corner xp-corner--br" aria-hidden="true"></span>
       <span class="xp-progress" aria-hidden="true"></span>
     </div>
+    <span class="xp-corner xp-corner--tl" aria-hidden="true"></span><span class="xp-corner xp-corner--tr" aria-hidden="true"></span><span class="xp-corner xp-corner--bl" aria-hidden="true"></span><span class="xp-corner xp-corner--br" aria-hidden="true"></span>
+  </div>
     <span class="xp-cap">
-      <span class="xp-title" style="view-transition-name: title-brownmm">Brown M&amp;M<svg class="xp-arrow" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
-      <span class="xp-sum">When you catch one mistake in Claude’s work, this skill audits the whole thing against its sources.</span>
+      <span class="xp-title" style="view-transition-name: title-brownmm"><span class="xp-title-text">Brown M&amp;M</span><svg class="xp-arrow" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+      <span class="xp-sum">Catch one mistake, and it checks everything else.</span>
     </span>
   </a>
 </li>

@@ -150,6 +150,16 @@ function checkEntry(entry, fileSlug) {
   need(Object.hasOwn(STATUSES, entry.status), `"status" must be one of: ${Object.keys(STATUSES).join(", ")}`);
   if (entry.format !== undefined) need(str(entry.format) && entry.format.length <= 40, `"format" is optional; when present, a few words such as "Web tool"`);
   if (entry.started !== undefined) need(isRealDate(entry.started), `"started" is optional; when present, a real date, YYYY-MM-DD or YYYY-MM`);
+  if (entry.tagline !== undefined) need(str(entry.tagline) && entry.tagline.length <= 70, `"tagline" is optional; when present, one line of 70 characters or fewer for the card`);
+  if (entry.peek && entry.peek.stills !== undefined) {
+    const st = entry.peek.stills;
+    need(Array.isArray(st) && st.length >= 1 && st.length <= 4, `"peek.stills" must list 1 to 4 moments, each {"t": seconds, "caption": "..."}`);
+    (Array.isArray(st) ? st : []).forEach((m, i) => {
+      need(m && typeof m.t === "number" && m.t >= 0, `peek.stills[${i}].t must be a time in seconds within the loop`);
+      need(m && str(m.caption) && m.caption.length <= 60, `peek.stills[${i}].caption is required, 60 characters or fewer`);
+      need(existsSync(join(SECTION_DIR, "media", fileSlug, `still-${i + 1}.jpg`)), `experiments/media/${fileSlug}/still-${i + 1}.jpg is required for peek.stills[${i}]`);
+    });
+  }
   if (entry.status === "ready") {
     need(entry.peek && str(entry.peek.alt), `"peek.alt" is required when status is "ready": one sentence on what the loop shows`);
     for (const f of ["poster.jpg", "peek-1600.mp4", "peek-960.mp4"]) {
@@ -305,7 +315,7 @@ ${GENERATED_MARK}
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">${image ? `\n<meta property="og:image" content="https://dxn.is${image}">` : ""}
 <meta name="theme-color" content="#09090B">
-<script>try{var t=localStorage.getItem("theme-preference");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}document.documentElement.classList.add("js")</script>
+<script>try{var t=localStorage.getItem("theme-preference");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}var xpd=document.documentElement;xpd.classList.add("js");setTimeout(function(){if(!window.__xpReady)xpd.classList.remove("js")},2500)</script>
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -341,19 +351,24 @@ function media(slug) {
   return `${BASE}/media/${slug}`;
 }
 
+const CORNERS = `<span class="xp-corner xp-corner--tl" aria-hidden="true"></span><span class="xp-corner xp-corner--tr" aria-hidden="true"></span><span class="xp-corner xp-corner--bl" aria-hidden="true"></span><span class="xp-corner xp-corner--br" aria-hidden="true"></span>`;
+const PAUSE = `<button class="xp-pause" type="button" aria-label="Pause the loop" aria-pressed="false"><svg class="xp-i-pause" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg><svg class="xp-i-play" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg></button>`;
+
 /** The frame that holds an experiment's loop: poster first, video on demand. */
 function frame(entry, { hero = false, vt = true } = {}) {
   const m = media(entry.slug);
-  return `<div class="xp-frame${hero ? " xp-frame--hero" : ""}"${vt ? ` style="view-transition-name: peek-${entry.slug}"` : ""}>
+  return `<div class="xp-shot${hero ? " xp-shot--hero" : ""}">
+    <div class="xp-frame${hero ? " xp-frame--hero" : ""}"${vt ? ` style="view-transition-name: peek-${entry.slug}"` : ""}>
       <img class="xp-poster" src="${m}/poster.jpg" alt="${esc(curl(entry.peek.alt))}" width="1600" height="1000"${hero ? "" : ' loading="lazy"'} decoding="async">
       <video class="xp-video" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" poster="${m}/poster.jpg">
         <source src="${m}/peek-960.mp4" type="video/mp4" media="(max-width: 720px)">
         <source src="${m}/peek-1600.mp4" type="video/mp4">
       </video>
       <span class="xp-light" aria-hidden="true"></span>
-      <span class="xp-corner xp-corner--tl" aria-hidden="true"></span><span class="xp-corner xp-corner--tr" aria-hidden="true"></span><span class="xp-corner xp-corner--bl" aria-hidden="true"></span><span class="xp-corner xp-corner--br" aria-hidden="true"></span>
-      <span class="xp-progress" aria-hidden="true"></span>
-    </div>`;
+      <span class="xp-progress" aria-hidden="true"></span>${hero ? "\n      " + PAUSE : ""}
+    </div>
+    ${CORNERS}
+  </div>`;
 }
 
 function card(entry, i, { vt = true } = {}) {
@@ -361,8 +376,8 @@ function card(entry, i, { vt = true } = {}) {
   <a class="xp-card" href="${BASE}/${entry.slug}">
     ${frame(entry, { vt })}
     <span class="xp-cap">
-      <span class="xp-title"${vt ? ` style="view-transition-name: title-${entry.slug}"` : ""}>${esc(curl(entry.title))}${ARROW}</span>
-      <span class="xp-sum">${esc(curl(entry.summary))}</span>
+      <span class="xp-title"${vt ? ` style="view-transition-name: title-${entry.slug}"` : ""}><span class="xp-title-text">${esc(curl(entry.title))}</span>${ARROW}</span>
+      <span class="xp-sum">${esc(curl(entry.tagline || entry.summary))}</span>
     </span>
   </a>
 </li>`;
@@ -402,8 +417,16 @@ const SECTIONS = [
   { key: "problem", id: "problem", heading: "What problem is this for?" },
   { key: "approach", id: "approach", heading: "How does it work?" },
   { key: "learned", id: "learned", heading: "What have I learned so far?" },
-  { key: "stands", id: "status", heading: "Where does it stand?" },
 ];
+
+function stillsBand(entry) {
+  const st = (entry.peek && entry.peek.stills) || [];
+  if (!st.length) return "";
+  const m = media(entry.slug);
+  return `<ol class="xp-stills" aria-label="Moments in the loop">
+${st.map((s, i) => `    <li><button class="xp-still" type="button" data-t="${s.t}"><span class="xp-still-img"><img src="${m}/still-${i + 1}.jpg" alt="" width="1200" height="750" loading="lazy" decoding="async"><span class="xp-still-bar" aria-hidden="true"></span></span><span class="xp-still-cap">${esc(curl(s.caption))}</span></button></li>`).join("\n")}
+  </ol>`;
+}
 
 function openButton(entry) {
   const ext = isExternal(entry.open.url);
@@ -424,12 +447,13 @@ function renderEntry(entry, all) {
 
   const body = `<main id="main" class="xp-main xp-entry">
   <header class="xp-entry-head">
-    ${frame(entry, { hero: true })}
-    <div class="xp-entry-text">
+    <div class="xp-entry-top">
       <h1 class="xp-title xp-title--page" style="view-transition-name: title-${entry.slug}">${esc(curl(entry.title))}</h1>
-      <p class="xp-lede">${esc(curl(entry.summary))}</p>
       ${openButton(entry)}
     </div>
+    ${frame(entry, { hero: true })}
+    <p class="xp-lede xp-entry-lede">${esc(curl(entry.summary))}</p>
+    ${stillsBand(entry)}
   </header>
   <div class="xp-story">
   ${sections}

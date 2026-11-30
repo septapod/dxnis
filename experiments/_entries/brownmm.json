@@ -6,8 +6,23 @@
   ],
   "title": "Brown M&M",
   "summary": "When you catch one mistake in Claude's work, this skill audits the whole thing against its sources.",
+  "tagline": "Catch one mistake, and it checks everything else.",
   "peek": {
-    "alt": "A draft email is checked claim by claim against booking notes, and three wrong details are fixed."
+    "alt": "A draft email is checked claim by claim against booking notes, and three wrong details are fixed.",
+    "stills": [
+      {
+        "t": 3.1,
+        "caption": "Catch one wrong detail."
+      },
+      {
+        "t": 5.6,
+        "caption": "Every claim checked against the notes."
+      },
+      {
+        "t": 7.9,
+        "caption": "Each fix tied to its source."
+      }
+    ]
   },
   "status": "ready",
   "format": "Claude Code skill",
