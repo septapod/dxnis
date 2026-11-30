@@ -6,6 +6,9 @@
   ],
   "title": "Brown M&M",
   "summary": "When you catch one mistake in Claude's work, this skill audits the whole thing against its sources.",
+  "peek": {
+    "alt": "A draft email is checked claim by claim against booking notes, and three wrong details are fixed."
+  },
   "status": "ready",
   "format": "Claude Code skill",
   "started": "2026-03-27",

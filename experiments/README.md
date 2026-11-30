@@ -9,6 +9,7 @@ The Experiments section lives at `dxn.is/experiments`. It is password-gated (DXN
 | `experiments/_entries/<slug>.json` | One file per experiment. An experiment's owner edits this file and nothing else. |
 | `experiments/_build/build.mjs` | Checks every entry and writes the pages. No dependencies. |
 | `experiments/index.html`, `experiments/<slug>/index.html` | Generated pages. Never edit them by hand. |
+| `experiments/media/<slug>/` | The experiment's loop: `poster.jpg` (1600 by 1000), `peek-1600.mp4`, and `peek-960.mp4`. |
 | `experiments/experiments.css`, `experiments/experiments.js` | Section styles and behavior, owned by the showcase session. |
 | `middleware.js` (repo root) | The password gate. It runs only on `/experiments` and below. |
 
@@ -19,9 +20,22 @@ The Experiments section lives at `dxn.is/experiments`. It is password-gated (DXN
 3. Run `node experiments/_build/build.mjs --check`. It passes when every entry is valid and the pages are current.
 4. Commit your entry file and the regenerated pages by name (never `git add -A`) on `feat/experiments-showcase`, and push that branch for a preview. Nothing merges to `main` without the DXN.is session's review and Brent's yes.
 
+## What gets published
+
+Only entries with `"status": "ready"` get a card and a page. Anything else stays as data until it is ready. Cards and pages show the picture, the title, the one-sentence summary, and the Open button. Status, format, and dates stay in the data and never appear on the page (Brent, 2026-11-29: "None of that stuff is necessary").
+
+## The loop
+
+Every published experiment needs a short loop of the thing working. It is the first thing a visitor sees, and it plays when they point at the card (or scroll it into view on a phone).
+
+- **Show it working.** Record the real app being used, with a visible cursor, or build a small scene that acts out what it does (Brown M&M's loop is a coded scene of one email being checked).
+- **Shape.** 16 by 10, 8 to 17 seconds, no sound, and the last frame close to the first so the loop has no visible jump. The first frame is the poster, so start on the most telling moment.
+- **Files.** Encode H.264 MP4 at 1600 and 960 wide (`-crf 25` and `-crf 26`, `-movflags +faststart`), and save frame one as `poster.jpg`. The showcase session's recorder is in its scratchpad; ask it to make the loop if you cannot.
+- **Alt text.** `peek.alt` describes what the loop shows in one sentence.
+
 ## Entry rules
 
-- **Slug.** The one word Brent would say aloud for the experiment: 3 to 12 lowercase letters, with no hyphens, digits, state names, or reserved words (`login`, `app`). It is the file name and the address, so `dxn.is/experiments/scanner` reads as "dxn dot is, experiments, scanner." Slugs are permanent. List likely mistypings in `aliases`.
+- **Slug.** The one word Brent would say aloud for the experiment: 3 to 12 lowercase letters, with no hyphens, digits, state names, or reserved words (`login`, `app`, `media`). It is the file name and the address, so `dxn.is/experiments/scanner` reads as "dxn dot is, experiments, scanner." Slugs are permanent. List likely mistypings in `aliases`.
 - **No state in any title, summary, or link.** Every experiment is presented as built to scale (Brent, 2026-11-29). A state appears only inside the entry's text, as a fact such as the first state with data.
 - **Confidentiality.** Only `PUBLIC-SAFE` entries go in the dxnis repo. A client-adjacent entry waits for the client's permission, through Brent. The password keeps casual visitors out, so nothing behind it may be confidential.
 - **Voice.** First person, as Brent. Plain words, no em dashes, no superlatives, the Oxford comma. Frame the entry around what a reader learns from it. Michigan, client names, the newsletter, and AI for FIs never appear unless Brent approves the line.
@@ -34,17 +48,18 @@ The Experiments section lives at `dxn.is/experiments`. It is password-gated (DXN
 | `aliases` | no | Other spellings people may type, such as `["brown-mm", "brown"]`. Each becomes a page that forwards to the entry. |
 | `title` | yes | The experiment's name, 60 characters or fewer. |
 | `summary` | yes | One sentence for the index and the top of the entry, 200 characters or fewer. Say what it does for the reader. |
-| `status` | yes | `ready` (Ready to try), `in-progress` (In progress), `paused` (Paused), or `retired` (Retired). Add a dated update whenever it changes. |
-| `format` | yes | A few words on what it is, such as `Web tool` or `Claude Code skill`. |
-| `started` | yes | `YYYY-MM-DD`, or `YYYY-MM` when only the month is known. |
-| `open` | yes when status is `ready` | `{"url", "label", "note"}`. `url` starts with `https://` or `/`. `label` names what opens ("Open the scanner"). `note` says what opens and what it needs. Use `null` when there is nothing to open yet. |
+| `status` | yes | `ready` publishes it. `in-progress`, `paused`, and `retired` keep it unpublished. |
+| `peek` | yes when `ready` | `{"alt": "..."}`: one sentence on what the loop shows. The loop files must exist in `experiments/media/<slug>/`. |
+| `format` | no | A few words on what it is, such as `Web tool`. Kept for us; not shown. |
+| `started` | no | `YYYY-MM-DD` or `YYYY-MM`. Kept for us; not shown. |
+| `open` | yes when status is `ready` | `{"url", "label", "note"}`. `url` starts with `https://` or `/`. `label` names what opens ("Open the scanner"). `note` is optional and not shown. Use `null` when there is nothing to open yet. |
 | `openPending` | yes when `open` is `null` | One sentence on when it will open. |
 | `problem` | yes | Paragraphs for "What problem is this for?" |
 | `approach` | yes | Paragraphs for "How does it work?" |
 | `learned` | yes | Paragraphs for "What have I learned so far?" Include dead ends and surprises. |
 | `stands` | yes | Paragraphs for "Where does it stand?" |
-| `updates` | yes | `[{"date", "text"}]`, at least one. The newest date becomes "Updated" on the index. |
-| `links` | no | `[{"label", "url"}]` for source code, write-ups, or related pages. |
+| `updates` | yes | `[{"date", "text"}]`, at least one. The newest date orders the grid; dates are not shown. |
+| `links` | no | `[{"label", "url"}]`. Kept for us; not shown yet. |
 | `confidentiality` | yes | Must be `PUBLIC-SAFE`. |
 | `maintainer` | yes | Who keeps this entry current (not shown on the page). |
 
@@ -58,11 +73,9 @@ A paragraph is a string. A bulleted list is `{"list": ["...", "..."]}`. Inside a
   "aliases": ["sample"],
   "title": "Example experiment",
   "summary": "One sentence on what it does for the reader.",
-  "status": "in-progress",
-  "format": "Web tool",
-  "started": "2026-11-29",
-  "open": null,
-  "openPending": "It opens here once the first preview is ready.",
+  "peek": { "alt": "One sentence on what the loop shows." },
+  "status": "ready",
+  "open": { "url": "/experiments/example/app", "label": "Open the example" },
   "problem": ["Who has the problem, and what gets in their way."],
   "approach": ["What I built and how it works.", { "list": ["One thing it shows.", "Another thing it shows."] }],
   "learned": ["What surprised me, what failed, and what I would do next."],

@@ -5,6 +5,9 @@
   ],
   "title": "Credit Union Scanner",
   "summary": "Pick a county and see how many residents each branch serves, which credit unions and banks have branches there, and how the local economy is doing.",
+  "peek": {
+    "alt": "A county map lights up as counties are picked, with each county's branches and credit unions beside it."
+  },
   "status": "ready",
   "format": "Web tool",
   "started": "2026-03",

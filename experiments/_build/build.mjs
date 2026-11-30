@@ -52,7 +52,7 @@ const STATE_CODES = new Set([
 // 3 to 12 letters, no hyphens or digits (a spoken digit has two spellings).
 const SLUG_RULE = /^[a-z]{3,12}$/;
 const ALIAS_RULE = /^[a-z][a-z-]{1,23}$/;
-const RESERVED = new Set(["login", "app", "experiments", "assets", "index"]);
+const RESERVED = new Set(["login", "app", "experiments", "assets", "index", "media"]);
 const URL_RULE = /^(https:\/\/|\/(?![\/\\]))/;
 const DATE_RULE = /^\d{4}-(0[1-9]|1[0-2])(-(0[1-9]|[12]\d|3[01]))?$/;
 
@@ -148,8 +148,14 @@ function checkEntry(entry, fileSlug) {
   if (str(entry.summary) && namesState(entry.summary)) errors.push(`"summary" must not name a state; put the first state with data inside the entry`);
 
   need(Object.hasOwn(STATUSES, entry.status), `"status" must be one of: ${Object.keys(STATUSES).join(", ")}`);
-  need(str(entry.format) && entry.format.length <= 40, `"format" is required, a few words such as "Web tool" or "Claude Code skill"`);
-  need(isRealDate(entry.started), `"started" must be a real date, YYYY-MM-DD or YYYY-MM`);
+  if (entry.format !== undefined) need(str(entry.format) && entry.format.length <= 40, `"format" is optional; when present, a few words such as "Web tool"`);
+  if (entry.started !== undefined) need(isRealDate(entry.started), `"started" is optional; when present, a real date, YYYY-MM-DD or YYYY-MM`);
+  if (entry.status === "ready") {
+    need(entry.peek && str(entry.peek.alt), `"peek.alt" is required when status is "ready": one sentence on what the loop shows`);
+    for (const f of ["poster.jpg", "peek-1600.mp4", "peek-960.mp4"]) {
+      need(existsSync(join(SECTION_DIR, "media", fileSlug, f)), `experiments/media/${fileSlug}/${f} is required when status is "ready" (see the README on making the loop)`);
+    }
+  }
 
   if (entry.open === null || entry.open === undefined) {
     need(entry.status !== "ready", `"open" is required when status is "ready"`);
@@ -163,7 +169,7 @@ function checkEntry(entry, fileSlug) {
       if (bad) errors.push(`"open.url" must not name a state or use a state site (found ${bad})`);
     }
     need(str(entry.open.label) && entry.open.label.length <= 40, `"open.label" is required, 40 characters or fewer, such as "Open the scanner"`);
-    need(str(entry.open.note), `"open.note" is required: one sentence on what opens and what it needs`);
+    if (entry.open.note !== undefined) need(str(entry.open.note), `"open.note" must be a sentence when present`);
   }
 
   for (const key of ["problem", "approach", "learned", "stands"]) {
@@ -282,7 +288,10 @@ function isExternal(url) {
 
 // ---------------------------------------------------------------- page shell
 
-function page({ title, description, body, current }) {
+const ARROW = `<svg class="xp-arrow" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>`;
+const BACK = `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>`;
+
+function page({ title, description, body, current, image }) {
   return `<!DOCTYPE html>
 ${GENERATED_MARK}
 <html lang="en" data-theme="dark">
@@ -290,22 +299,25 @@ ${GENERATED_MARK}
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
+<meta name="audience" content="client">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
+<meta property="og:title" content="${esc(title)}">
+<meta property="og:description" content="${esc(description)}">${image ? `\n<meta property="og:image" content="https://dxn.is${image}">` : ""}
 <meta name="theme-color" content="#09090B">
-<script>try{var t=localStorage.getItem("theme-preference");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<script>try{var t=localStorage.getItem("theme-preference");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}document.documentElement.classList.add("js")</script>
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/dsl-tokens.css">
 <link rel="stylesheet" href="${BASE}/experiments.css">
 </head>
-<body class="xp">
+<body class="xp xp--${current}">
 <a class="xp-skip" href="#main">Skip to content</a>
 <header class="xp-top">
   <a class="xp-logo" href="/" aria-label="Dixon Strategic Labs home"><img src="/assets/dxnlogo.png" alt="Dixon Strategic Labs" width="120" height="32"></a>
-  <a class="xp-section-link"${current === "index" ? ' aria-current="page"' : ""} href="${BASE}">${SECTION_NAME}</a>
+  ${current === "entry" ? `<a class="xp-up" href="${BASE}">${BACK}<span>Experiments</span></a>` : ""}
   <button class="xp-theme" type="button" aria-label="Switch between dark and light">
     <svg class="xp-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
     <svg class="xp-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
@@ -316,69 +328,71 @@ ${body}
   <p>&copy; 2026 Dixon Strategic Labs LLC</p>
   <p><a href="/">dxn.is</a></p>
 </footer>
+<div class="xp-chip" aria-hidden="true">${ARROW}</div>
 <script src="${BASE}/experiments.js" defer></script>
 </body>
 </html>
 `;
 }
 
-// ---------------------------------------------------------------- index
+// ---------------------------------------------------------------- the moving picture
 
-function statusTag(status) {
-  return `<span class="xp-status xp-status--${status}">${esc(STATUSES[status].label)}</span>`;
+function media(slug) {
+  return `${BASE}/media/${slug}`;
 }
 
-function statusMark(status) {
-  return `<span class="xp-mark xp-mark--${status}" aria-hidden="true"></span>`;
+/** The frame that holds an experiment's loop: poster first, video on demand. */
+function frame(entry, { hero = false, vt = true } = {}) {
+  const m = media(entry.slug);
+  return `<div class="xp-frame${hero ? " xp-frame--hero" : ""}"${vt ? ` style="view-transition-name: peek-${entry.slug}"` : ""}>
+      <img class="xp-poster" src="${m}/poster.jpg" alt="${esc(curl(entry.peek.alt))}" width="1600" height="1000"${hero ? "" : ' loading="lazy"'} decoding="async">
+      <video class="xp-video" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" poster="${m}/poster.jpg">
+        <source src="${m}/peek-960.mp4" type="video/mp4" media="(max-width: 720px)">
+        <source src="${m}/peek-1600.mp4" type="video/mp4">
+      </video>
+      <span class="xp-light" aria-hidden="true"></span>
+      <span class="xp-corner xp-corner--tl" aria-hidden="true"></span><span class="xp-corner xp-corner--tr" aria-hidden="true"></span><span class="xp-corner xp-corner--bl" aria-hidden="true"></span><span class="xp-corner xp-corner--br" aria-hidden="true"></span>
+      <span class="xp-progress" aria-hidden="true"></span>
+    </div>`;
 }
 
-function renderIndex(entries) {
-  const sorted = [...entries].sort((a, b) => dateKey(lastUpdated(b)).localeCompare(dateKey(lastUpdated(a))));
-  const items = sorted
-    .map((e) => {
-      const updated = lastUpdated(e);
-      return `<li class="xp-item">
-  <a class="xp-item-link" href="${BASE}/${e.slug}">
-    ${statusMark(e.status)}
-    <span class="xp-item-body">
-      <span class="xp-item-meta">${statusTag(e.status)}<time class="xp-when" datetime="${updated}">${shortDate(updated)}</time></span>
-      <span class="xp-item-title">${esc(curl(e.title))}</span>
-      <span class="xp-item-summary">${esc(curl(e.summary))}</span>
-      <span class="xp-item-format">${esc(curl(e.format))}</span>
+function card(entry, i, { vt = true } = {}) {
+  return `<li class="xp-cell" style="--i: ${i}">
+  <a class="xp-card" href="${BASE}/${entry.slug}">
+    ${frame(entry, { vt })}
+    <span class="xp-cap">
+      <span class="xp-title"${vt ? ` style="view-transition-name: title-${entry.slug}"` : ""}>${esc(curl(entry.title))}${ARROW}</span>
+      <span class="xp-sum">${esc(curl(entry.summary))}</span>
     </span>
   </a>
 </li>`;
-    })
-    .join("\n");
+}
 
-  const legend = Object.entries(STATUSES)
-    .filter(([key]) => entries.some((e) => e.status === key))
-    .map(([key, s]) => `<li>${statusMark(key)}<span><strong>${esc(s.label)}.</strong> ${esc(s.meaning)}</span></li>`)
-    .join("");
+// ---------------------------------------------------------------- index
 
-  const list = entries.length
-    ? `<ol class="xp-items">
-${items}
-    </ol>
-    <ul class="xp-legend" aria-label="What the status labels mean">${legend}</ul>`
-    : `<p class="xp-empty">No experiments are listed yet.</p>`;
+function renderIndex(entries) {
+  const sorted = [...entries].sort((a, b) => dateKey(lastUpdated(b)).localeCompare(dateKey(lastUpdated(a))));
+  const grid = sorted.length
+    ? `<ol class="xp-grid" data-count="${sorted.length}">
+${sorted.map((e, i) => card(e, i)).join("\n")}
+  </ol>`
+    : `<p class="xp-empty">Nothing here yet.</p>`;
 
   const body = `<main id="main" class="xp-main">
-  <section class="xp-intro">
-    <h1>${SECTION_NAME}</h1>
-    <p class="xp-lede">These are things I&rsquo;m building and testing with AI for credit unions and community finance. Most are unfinished, and each one tells what I learned.</p>
+  <section class="xp-hero">
+    <canvas class="xp-field" aria-hidden="true"></canvas>
+    <h1 class="xp-h1">${SECTION_NAME}</h1>
+    <p class="xp-lede">Things I&rsquo;m building with AI.</p>
   </section>
-  <section class="xp-index" aria-labelledby="xp-index-title">
-    <h2 id="xp-index-title" class="xp-label">Newest update first</h2>
-    ${list}
-  </section>
+  ${grid}
 </main>`;
 
   return page({
     title: `${SECTION_NAME} · Dixon Strategic Labs`,
-    description: "Experiments Brent Dixon is building and testing for credit unions and community finance.",
+    description: "Things Brent Dixon is building with AI.",
     body,
     current: "index",
+    image: sorted[0] ? `${media(sorted[0].slug)}/poster.jpg` : null,
   });
 }
 
@@ -390,88 +404,51 @@ const SECTIONS = [
   { key: "learned", id: "learned", heading: "What have I learned so far?" },
   { key: "stands", id: "status", heading: "Where does it stand?" },
 ];
-const UPDATES_SHOWN = 3;
 
-function openBlock(entry, withNote) {
-  if (!entry.open) {
-    return `<div class="xp-open xp-open--pending">
-  <p class="xp-open-note">${inline(entry.openPending)}</p>
-</div>`;
-  }
-  return `<div class="xp-open">
-  <a class="xp-btn" href="${esc(entry.open.url)}">${esc(curl(entry.open.label))}<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
-  ${withNote ? `<p class="xp-open-note">${inline(entry.open.note)}</p>` : ""}
-</div>`;
+function openButton(entry) {
+  const ext = isExternal(entry.open.url);
+  return `<a class="xp-btn" href="${esc(entry.open.url)}"${ext ? ' rel="noopener"' : ""}><span>${esc(curl(entry.open.label))}</span>${ARROW}</a>`;
 }
 
-function renderEntry(entry) {
-  const updates = sortedUpdates(entry);
-  const latest = updates[0];
+function renderEntry(entry, all) {
   const sections = SECTIONS.map(
     (s) => `<section class="xp-section" id="${s.id}" aria-labelledby="${s.id}-h">
-  <h2 id="${s.id}-h">${s.heading}</h2>
-  ${blocks(entry[s.key])}
-</section>`
-  ).join("\n");
+    <h2 id="${s.id}-h">${s.heading}</h2>
+    <div class="xp-prose">${blocks(entry[s.key])}</div>
+  </section>`
+  ).join("\n  ");
 
-  const logItem = (u) => `<li><time datetime="${u.date}">${shortDate(u.date)}</time><p>${inline(u.text)}</p></li>`;
-  const shown = updates.slice(0, UPDATES_SHOWN).map(logItem).join("\n");
-  const rest = updates.slice(UPDATES_SHOWN);
-  const more = rest.length
-    ? `<details class="xp-more"><summary>Show all ${updates.length} updates</summary>
-<ol class="xp-log xp-log--more">
-${rest.map(logItem).join("\n")}
-</ol></details>`
-    : "";
-
-  const links = (entry.links || []).length
-    ? `<ul class="xp-links">${entry.links
-        .map((l) => `<li><a href="${esc(l.url)}"${isExternal(l.url) ? ' rel="noopener"' : ""}>${esc(curl(l.label))}</a></li>`)
-        .join("")}</ul>`
-    : "";
-
-  const navItems = [...SECTIONS.map((s) => [s.id, s.heading]), ["updates", "Updates"]]
-    .map(([id, label]) => `<li><a href="#${id}">${esc(label)}</a></li>`)
-    .join("");
+  const sorted = [...all].sort((a, b) => dateKey(lastUpdated(b)).localeCompare(dateKey(lastUpdated(a))));
+  const at = sorted.findIndex((e) => e.slug === entry.slug);
+  const next = sorted.length > 1 ? sorted[(at + 1) % sorted.length] : null;
 
   const body = `<main id="main" class="xp-main xp-entry">
-  <p class="xp-back"><a href="${BASE}">All experiments</a></p>
   <header class="xp-entry-head">
-    <p class="xp-item-meta">${statusMark(entry.status)}${statusTag(entry.status)}<span class="xp-format">${esc(curl(entry.format))}</span></p>
-    <h1>${esc(curl(entry.title))}</h1>
-    <p class="xp-lede">${esc(curl(entry.summary))}</p>
-    <p class="xp-dates"><span>Started <time datetime="${entry.started}">${shortDate(entry.started)}</time></span><span>Updated <time datetime="${latest.date}">${shortDate(latest.date)}</time>: ${inline(latest.text)}</span></p>
-    ${openBlock(entry, true)}
+    ${frame(entry, { hero: true })}
+    <div class="xp-entry-text">
+      <h1 class="xp-title xp-title--page" style="view-transition-name: title-${entry.slug}">${esc(curl(entry.title))}</h1>
+      <p class="xp-lede">${esc(curl(entry.summary))}</p>
+      ${openButton(entry)}
+    </div>
   </header>
-${sections}
-  ${entry.open ? `<div class="xp-open-again">${openBlock(entry, false)}</div>` : ""}
-  <section class="xp-section" id="updates" aria-labelledby="updates-h">
-    <h2 id="updates-h">Updates</h2>
-    <ol class="xp-log">
-${shown}
+  <div class="xp-story">
+  ${sections}
+  </div>
+  <div class="xp-again">${openButton(entry)}</div>
+  ${next ? `<nav class="xp-next" aria-label="Next experiment">
+    <p class="xp-next-label">Next</p>
+    <ol class="xp-grid xp-grid--next">
+${card(next, 0, { vt: false })}
     </ol>
-    ${more}
-    ${links}
-  </section>
-  <section class="xp-feedback">
-    <h2>What do you think?</h2>
-    <p>If you tried it, or you see something I missed, tell me. Reply to the message that brought you here.</p>
-  </section>
-  <p class="xp-back xp-back--end"><a href="${BASE}">All experiments</a></p>
-</main>
-<nav class="xp-toc" aria-label="On this page" data-open="false">
-  <button class="xp-toc-toggle" type="button" aria-expanded="false" aria-controls="xp-toc-list">
-    <span class="xp-toc-toggle-label">On this page</span>
-    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
-  </button>
-  <ol id="xp-toc-list" class="xp-toc-list">${navItems}<li class="xp-toc-back"><a href="${BASE}">All experiments</a></li></ol>
-</nav>`;
+  </nav>` : ""}
+</main>`;
 
   return page({
     title: `${curl(entry.title)} · ${SECTION_NAME} · Dixon Strategic Labs`,
     description: curl(entry.summary),
     body,
     current: "entry",
+    image: `${media(entry.slug)}/poster.jpg`,
   });
 }
 
@@ -522,9 +499,11 @@ function main() {
     process.exit(1);
   }
 
-  const taken = new Map(entries.map((e) => [e.slug, e.slug]));
+  // Only finished experiments are published; the rest stay as data until they are ready.
+  const published = entries.filter((e) => e.status === "ready");
+  const taken = new Map(published.map((e) => [e.slug, e.slug]));
   const clashes = [];
-  for (const e of entries) {
+  for (const e of published) {
     for (const a of e.aliases || []) {
       if (taken.has(a)) clashes.push(`alias "${a}" in ${e.slug}.json is already used by ${taken.get(a)}`);
       else taken.set(a, e.slug);
@@ -537,9 +516,9 @@ function main() {
   }
 
   const stale = [];
-  writeIfChanged(join(SECTION_DIR, "index.html"), renderIndex(entries), checkOnly, stale);
-  for (const e of entries) {
-    writeIfChanged(join(SECTION_DIR, e.slug, "index.html"), renderEntry(e), checkOnly, stale);
+  writeIfChanged(join(SECTION_DIR, "index.html"), renderIndex(published), checkOnly, stale);
+  for (const e of published) {
+    writeIfChanged(join(SECTION_DIR, e.slug, "index.html"), renderEntry(e, published), checkOnly, stale);
     for (const a of e.aliases || []) {
       writeIfChanged(join(SECTION_DIR, a, "index.html"), renderAlias(e), checkOnly, stale);
     }
@@ -566,10 +545,10 @@ function main() {
       for (const s of stale) console.error("  - " + s);
       process.exit(1);
     }
-    console.log(`Experiments: ${entries.length} entries checked; pages are current.`);
+    console.log(`Experiments: ${entries.length} entries checked, ${published.length} published; pages are current.`);
     return;
   }
-  console.log(`Experiments: wrote the index and ${entries.length} entry page${entries.length === 1 ? "" : "s"}.`);
+  console.log(`Experiments: wrote the index and ${published.length} entry page${published.length === 1 ? "" : "s"} (${entries.length - published.length} not ready, not published).`);
 }
 
 main();
