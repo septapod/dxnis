@@ -436,7 +436,7 @@ function renderEntry(entry, all) {
   </div>
   <div class="xp-again">${openButton(entry)}</div>
   ${next ? `<nav class="xp-next" aria-label="Next experiment">
-    <p class="xp-next-label">Next</p>
+    <p class="xp-next-label">Next experiment</p>
     <ol class="xp-grid xp-grid--next">
 ${card(next, 0, { vt: false })}
     </ol>
