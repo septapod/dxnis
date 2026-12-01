@@ -1,53 +1,41 @@
 {
   "slug": "datacenters",
-  "aliases": [
-    "datacenter",
-    "data-centers",
-    "data-center"
-  ],
+  "aliases": ["datacenter", "data-centers", "data-center"],
   "title": "Data center tracker",
   "summary": "Data center projects and local votes in the counties where a credit union has branches, with every status dated and sourced.",
   "status": "in-progress",
   "format": "Web tool",
   "started": "2026-11-24",
   "open": null,
-  "openPending": "The tracker opens here after I finish checking the records for its first state.",
+  "openPending": "The tracker opens here once this page links to its test build.",
   "problem": [
-    "Data center projects are drawing moratoriums, zoning votes, and public hearings in towns where credit unions have branches. A credit union leader who needs to know what is happening there, and what gets decided next, pieces it together from local news and township agendas, and the sources disagree."
+    "Data center projects are drawing moratoriums, zoning votes, and public hearings in towns where credit unions have branches. Leaders at credit unions I work with have told me data centers are on people's minds.",
+    "The facts are spread across township minutes, county orders, utility filings, and news stories, and they move fast. On November 20, 2026, one news report said crews had started moving dirt on a 282-acre site, and another said the county had ordered construction to stop."
   ],
   "approach": [
     "The tracker starts from the credit union. Search for it and you get one page that covers every county where it has a branch:",
-    {
-      "list": [
-        "The data center projects and the local actions on them, such as moratoriums, zoning votes, and hearings.",
-        "The decisions coming up in the next 90 days.",
-        "What changed since a date you pick."
-      ]
-    },
-    "Every status carries its date and its source. It is marked Confirmed when it comes from a primary source, such as a county order, and Reported when it comes from news coverage.",
+    {"list": [
+      "The data center projects and the local actions on them, such as moratoriums, zoning votes, and hearings.",
+      "The decisions coming up in the next 90 days.",
+      "What changed since a date you pick."
+    ]},
+    "Every status carries its date and its source. It is marked Confirmed when it comes from a primary source, such as a county order, and Reported when it comes from news coverage or another tracker.",
     "The credit union page prints as a sheet for a board meeting. Each project also has its own page with its full dated history, and a weekly page lists what changed in every tracked state."
   ],
   "learned": [
-    "Sources often disagree about a project's status, so every line carries its date and its source, and the reader can judge how solid each fact is.",
+    "Reading each source in full changed my first list. A city council vote I had listed as a rejected site plan was a vote rejecting the developer’s waiver request. Sources sometimes gave different dates for the same event, so the tracker keeps both claims, each with its source.",
+    "Local actions outnumber what a first search finds. My first pass found about 30 local actions in the first state. Outside counts ran from 52, in a July 2026 analysis, to 63 in early November.",
     "The tracker takes no side on data centers. It supplies the facts, and the credit union decides what to say.",
-    "Michigan is the first state with records: 254 records on 156 projects and actions, from free public sources. Adding a state takes a source list and reading time, with no new code."
+    "Michigan is the first state with data. I drafted 254 records on 156 projects and actions from free public sources, and published the 216 whose sources I read in full. Adding a state takes a source list and reading time, with no new code."
   ],
   "stands": [
-    "Built and reviewed. The first preview opens after I finish checking the Michigan records, the first state with data."
+    "The first state's records are published, and a test build is running. The tracker opens from this page once its loop is recorded and the page links to the build."
   ],
   "updates": [
-    {
-      "date": "2026-11-29",
-      "text": "Built and reviewed."
-    },
-    {
-      "date": "2026-11-25",
-      "text": "Planned: one set of dated, sourced records per state, read three ways (by credit union, by project, and by week)."
-    },
-    {
-      "date": "2026-11-24",
-      "text": "Started with an inventory of data center projects and local actions."
-    }
+    {"date": "2026-12-01", "text": "Published 216 records on 142 projects and actions for the first state, each read in full from its source."},
+    {"date": "2026-11-29", "text": "Built, with design and code reviews done. No page address names a state."},
+    {"date": "2026-11-25", "text": "Planned: one set of dated, sourced records per state, read three ways (by credit union, by project, and by week)."},
+    {"date": "2026-11-24", "text": "Started, with an inventory of free public sources on data center projects and local actions."}
   ],
   "confidentiality": "PUBLIC-SAFE",
   "maintainer": "data-centers-mi session (data-center-tracker branch)"
