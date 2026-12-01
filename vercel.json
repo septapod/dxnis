@@ -40,6 +40,14 @@
     {
       "source": "/experiments/scanner/app/:path*",
       "destination": "https://credit-union-scanner-git-county-brief-septapods-projects.vercel.app/experiments/scanner/app/:path*"
+    },
+    {
+      "source": "/experiments/datacenters/app",
+      "destination": "https://credit-union-scanner-git-data-center-tracker-septapods-projects.vercel.app/experiments/datacenters/app"
+    },
+    {
+      "source": "/experiments/datacenters/app/:path*",
+      "destination": "https://credit-union-scanner-git-data-center-tracker-septapods-projects.vercel.app/experiments/datacenters/app/:path*"
     }
   ]
 }
