@@ -7,7 +7,7 @@
   "summary": "Pick a county and see how many residents each branch serves, which credit unions and banks have branches there, and how the local economy is doing.",
   "tagline": "Credit union and bank branches in every county, on one map.",
   "peek": {
-    "alt": "A county map: Kent County is picked and shows 2,896 residents per branch, then Kalamazoo County shows 2,852.",
+    "alt": "A county map: one county is picked and shows 2,896 residents per branch, then a second county shows 2,852.",
     "stills": [
       {
         "t": 14.03,
@@ -35,7 +35,7 @@
     "A credit union leader weighing a new branch or a new market needs a first look at a county: which credit unions and banks have branches there, how many residents each branch serves, and how the local economy is doing."
   ],
   "approach": [
-    "I built the scanner with AI as a teaching tool for a group of credit unions I was working with. It shows that a credit union leader can use AI to build a first look at a local market from free public data.",
+    "I first built the scanner with AI as a live demo for my session at the YOU Conference in March 2026, “How to Use AI as a Strategic Thought Partner,” for about 150 credit union staff. It shows that a credit union leader can use AI to build a first look at a local market from free public data.",
     "Pick a county and the scanner shows:",
     {
       "list": [

@@ -32,10 +32,10 @@
     "The credit union page prints as a sheet for a board meeting. Each project also has its own page with its full dated history, and a weekly page lists what changed in every tracked state."
   ],
   "learned": [
-    "Reading each source in full changed my lists. In Michigan, a city council vote I had listed as a rejected site plan was a vote rejecting the developer’s waiver request. In Georgia, I read each source’s full text a second time before anything was published. That second read corrected dates, numbers, or wording in about 40 of the 293 draft records it covered. Where sources give different dates for the same event, the tracker keeps both claims, each with its source.",
-    "Local actions outnumber what a first search finds. My first pass found about 30 local actions in Michigan. A July 2026 analysis by Michigan Public counted as many as 52 local moratoriums alone, and ElectricChoice, an electricity-rate comparison site that tracks data center moratoriums, counted 63 in early November.",
+    "Reading each source in full changed my lists. In the first state, a city council vote I had listed as a rejected site plan was a vote rejecting the developer’s waiver request. In the second state, I read each source’s full text a second time before anything was published. That second read corrected dates, numbers, or wording in about 40 of the 293 draft records it covered. Where sources give different dates for the same event, the tracker keeps both claims, each with its source.",
+    "Local actions outnumber what a first search finds. In the first state, my first pass found about 30 local actions. A public radio newsroom’s July 2026 analysis counted as many as 52 local moratoriums there alone, and ElectricChoice, an electricity-rate comparison site that tracks data center moratoriums, counted 63 in early November.",
     "The tracker takes no side on data centers. It supplies the facts, and the credit union decides what to say.",
-    "Michigan was the first state with data, and Georgia the second. Across the two, I drafted 578 records on 291 projects and actions from free public sources, and published the 475 whose sources I read in full. Adding Georgia took its county and branch data and the reading time, with no changes to the tracker’s pages."
+    "The tracker covers two states so far. Across the two, I drafted 578 records on 291 projects and actions from free public sources, and published the 475 whose sources I read in full. Adding the second state took its county and branch data and the reading time, with no changes to the tracker’s pages."
   ],
   "stands": [
     "Records for two states are published, and the tracker is open to try."
@@ -65,18 +65,18 @@
   "confidentiality": "PUBLIC-SAFE",
   "maintainer": "data-centers-mi session (data-center-tracker branch)",
   "peek": {
-    "alt": "Searching for a credit union, then its page of data center decisions in the next 90 days, then one project's dated record.",
+    "alt": "Searching for a credit union, then its page of data center decisions in the next 90 days, then one city’s moratorium and its dated record.",
     "stills": [
       {
-        "t": 3.4,
+        "t": 3.6,
         "caption": "Search for a credit union."
       },
       {
-        "t": 8.2,
+        "t": 8.4,
         "caption": "See the decisions coming up in the next 90 days."
       },
       {
-        "t": 11.2,
+        "t": 12.6,
         "caption": "Open a project and see its dated, sourced record."
       }
     ]
