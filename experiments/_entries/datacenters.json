@@ -35,12 +35,16 @@
     "Reading each source in full changed my lists. In the first state, a city council vote I had listed as a rejected site plan was a vote rejecting the developer’s waiver request. In the second state, I read each source’s full text a second time before anything was published. That second read corrected dates, numbers, or wording in about 40 of the 293 draft records it covered. Where sources give different dates for the same event, the tracker keeps both claims, each with its source.",
     "Local actions outnumber what a first search finds. In the first state, my first pass found about 30 local actions. A public radio newsroom’s July 2026 analysis counted as many as 52 local moratoriums there alone, and ElectricChoice, an electricity-rate comparison site that tracks data center moratoriums, counted 63 in early November.",
     "The tracker takes no side on data centers. It supplies the facts, and the credit union decides what to say.",
-    "The tracker covers two states so far. Across the two, I drafted 578 records on 291 projects and actions from free public sources, and published the 475 whose sources I read in full. Adding the second state took its county and branch data and the reading time, with no changes to the tracker’s pages."
+    "The tracker covers three states so far. Across the three, I drafted 754 records on 348 projects and actions from free public sources, and published the 629 whose sources I read in full. Adding the second and third states took their county and branch data and the reading time, with no changes to the tracker’s pages."
   ],
   "stands": [
-    "Records for two states are published, and the tracker is open to try."
+    "Records for three states are published, and the tracker is open to try."
   ],
   "updates": [
+    {
+      "date": "2026-12-03",
+      "text": "Published 154 records on 56 projects and actions for a third state, each re-read against its source’s full text."
+    },
     {
       "date": "2026-12-03",
       "text": "Published 259 records on 128 projects and actions for a second state, Georgia, each re-read against its source’s full text."
