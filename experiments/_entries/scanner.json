@@ -35,7 +35,6 @@
     "A credit union leader weighing a new branch or a new market needs a first look at a county: which credit unions and banks have branches there, how many residents each branch serves, and how the local economy is doing."
   ],
   "approach": [
-    "The scanner shows that a credit union leader can use AI to build a first look at a local market from free public data. I built the first version as a live demo for my session at a credit union league’s YOU Conference in March 2026. The session, “How to Use AI as a Strategic Thought Partner,” was for about 150 credit union staff.",
     "Pick a county and the scanner shows:",
     {
       "list": [
@@ -44,7 +43,8 @@
         "Unemployment by month, population, and median household income."
       ]
     },
-    "You can compare two counties and copy a link to what you're looking at. The figures come from NCUA (the federal credit union regulator), the FDIC, the Bureau of Labor Statistics, and the Census Bureau."
+    "You can compare two counties and copy a link to what you're looking at. The figures come from NCUA (the federal credit union regulator), the FDIC, the Bureau of Labor Statistics, and the Census Bureau.",
+    "I built the first version with AI as a live demo for my session at a credit union league’s YOU Conference in March 2026, for about 150 credit union staff. It showed that a credit union leader can use AI to build a first look at a local market from free public data."
   ],
   "learned": [
     "Free public data covers the first pass on a county. Paid market tools start where the scanner stops, with profiles of the area a branch would draw from and financial projections for a new branch."
