@@ -32,15 +32,19 @@
     "The credit union page prints as a sheet for a board meeting. Each project also has its own page with its full dated history, and a weekly page lists what changed in every tracked state."
   ],
   "learned": [
-    "Reading each source in full changed my first list. A city council vote I had listed as a rejected site plan was a vote rejecting the developer’s waiver request. Sources sometimes gave different dates for the same event, so the tracker keeps both claims, each with its source.",
+    "Reading each source in full changed my lists. In the first state, a city council vote I had listed as a rejected site plan was a vote rejecting the developer’s waiver request. In Georgia, a second read of each page’s full text corrected dates, numbers, or wording in about 40 of the first 300 records. Where sources give different dates for the same event, the tracker keeps both claims, each with its source.",
     "Local actions outnumber what a first search finds. My first pass found about 30 local actions in the first state. A July 2026 analysis counted as many as 52 local moratoriums alone, and another count reached 63 in early November.",
     "The tracker takes no side on data centers. It supplies the facts, and the credit union decides what to say.",
-    "Michigan is the first state with data. I drafted 254 records on 156 projects and actions from free public sources, and published the 216 whose sources I read in full. Adding a state takes a source list and reading time, with no new code."
+    "Michigan was the first state with data, and Georgia the second. Across the two, I drafted 578 records on 291 projects and actions from free public sources, and published the 475 whose sources I read in full. Georgia needed its county and branch data and the reading time; the pages and their rules stayed as they were."
   ],
   "stands": [
-    "The first state's records are published, and the tracker is open to try."
+    "Records for two states are published, and the tracker is open to try."
   ],
   "updates": [
+    {
+      "date": "2026-12-03",
+      "text": "Published 259 records on 128 projects and actions for a second state, Georgia, each re-read against its source’s full text."
+    },
     {
       "date": "2026-12-01",
       "text": "Published 216 records on 142 projects and actions for the first state, each read in full from its source."
